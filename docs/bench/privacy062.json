@@ -1,0 +1,71 @@
+{
+  "1": {
+    "rtc": "function",
+    "gl": true,
+    "cores": 8,
+    "canvas": 1042,
+    "timezone": false,
+    "isolation": {
+      "cookie": false,
+      "local": false
+    }
+  },
+  "2": {
+    "rtc": "function",
+    "gl": true,
+    "cores": 8,
+    "canvas": 1042,
+    "timezone": false,
+    "isolation": {
+      "cookie": false,
+      "denied": true
+    }
+  },
+  "3": {
+    "rtc": "undefined",
+    "gl": false,
+    "cores": 4,
+    "canvas": 946,
+    "timezone": false,
+    "isolation": {
+      "cookie": false,
+      "denied": true
+    }
+  },
+  "4": {
+    "rtc": "function",
+    "gl": true,
+    "cores": 8,
+    "canvas": 1042,
+    "timezone": false,
+    "isolation": {
+      "cookie": false,
+      "local": false
+    }
+  },
+  "signals": {
+    "counts": {
+      "total": 0,
+      "ads": 0,
+      "trackers": 0,
+      "manual": 0,
+      "scripts": 0,
+      "bytes": 0,
+      "ms": 0,
+      "samples": 0,
+      "cookies": 2,
+      "fingerprints": 0,
+      "stripped": 1,
+      "playerResponses": 0,
+      "adCards": 0
+    },
+    "hasBytes": true,
+    "third": true,
+    "leak": false
+  },
+  "dns": {
+    "resolved": false,
+    "status": 2152398878,
+    "mode": 3
+  }
+}

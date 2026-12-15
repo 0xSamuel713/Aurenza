@@ -1,0 +1,112 @@
+[
+  {
+    "bytes": 1410641,
+    "parsed": 2,
+    "normal": 0,
+    "pagination": 4,
+    "stream": true,
+    "preserved": true,
+    "before": {
+      "placementsOrSlots": 1,
+      "adRenderers": 0,
+      "adBreakFlags": 1
+    },
+    "after": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "groups": 0,
+    "players": 1,
+    "medianMs": 4.391,
+    "label": "watch"
+  },
+  {
+    "bytes": 2249678,
+    "parsed": 1,
+    "normal": 20,
+    "pagination": 1,
+    "stream": false,
+    "preserved": true,
+    "before": {
+      "placementsOrSlots": 0,
+      "adRenderers": 5,
+      "adBreakFlags": 0
+    },
+    "after": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "groups": 5,
+    "players": 0,
+    "medianMs": 14.721,
+    "label": "search"
+  },
+  {
+    "bytes": 2103115,
+    "parsed": 1,
+    "normal": 20,
+    "pagination": 1,
+    "stream": false,
+    "preserved": true,
+    "before": {
+      "placementsOrSlots": 0,
+      "adRenderers": 4,
+      "adBreakFlags": 0
+    },
+    "after": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "groups": 4,
+    "players": 0,
+    "medianMs": 13.271,
+    "label": "search-browser"
+  },
+  {
+    "bytes": 957768,
+    "parsed": 1,
+    "normal": 0,
+    "pagination": 0,
+    "stream": false,
+    "preserved": true,
+    "before": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "after": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "groups": 0,
+    "players": 0,
+    "medianMs": 1.909,
+    "label": "home"
+  },
+  {
+    "bytes": 1206521,
+    "parsed": 2,
+    "normal": 0,
+    "pagination": 2,
+    "stream": false,
+    "preserved": true,
+    "before": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "after": {
+      "placementsOrSlots": 0,
+      "adRenderers": 0,
+      "adBreakFlags": 0
+    },
+    "groups": 0,
+    "players": 0,
+    "medianMs": 3.48,
+    "label": "shorts"
+  }
+]

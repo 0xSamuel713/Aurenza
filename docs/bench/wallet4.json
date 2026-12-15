@@ -1,0 +1,44 @@
+{
+  "samples": [
+    {
+      "startRSSMiB": 728.3,
+      "initMs": 515.0,
+      "generateMs": 125.0,
+      "deriveMs": 47.0,
+      "lockMs": 0.0,
+      "unlockMs": 563.0,
+      "endRSSMiB": 845.3,
+      "cpuSeconds": 1.531
+    },
+    {
+      "startRSSMiB": 726.7,
+      "initMs": 469.0,
+      "generateMs": 125.0,
+      "deriveMs": 31.0,
+      "lockMs": 16.0,
+      "unlockMs": 563.0,
+      "endRSSMiB": 884.8,
+      "cpuSeconds": 1.328
+    },
+    {
+      "startRSSMiB": 719.3,
+      "initMs": 500.0,
+      "generateMs": 125.0,
+      "deriveMs": 47.0,
+      "lockMs": 16.0,
+      "unlockMs": 734.0,
+      "endRSSMiB": 872.6,
+      "cpuSeconds": 1.703
+    }
+  ],
+  "median": {
+    "startRSSMiB": 726.7,
+    "initMs": 500.0,
+    "generateMs": 125.0,
+    "deriveMs": 47.0,
+    "lockMs": 16.0,
+    "unlockMs": 563.0,
+    "endRSSMiB": 872.6,
+    "cpuSeconds": 1.531
+  }
+}

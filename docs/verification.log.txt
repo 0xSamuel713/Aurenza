@@ -1,0 +1,61 @@
+Running tools/build.py
+1.045ms
+32838 Rush ABI and policy checks passed
+[{'name': 'easylist', 'version': '202612131409', 'accepted': 51269, 'total': 83826, 'sha256': 'df5051421bff616a780c7b443134f057169b45d578a470d01c027d2f464a551a'}, {'name': 'easyprivacy', 'version': '202612131409', 'accepted': 47451, 'total': 57835, 'sha256': 'b150445f077ceb0e708dfc4b9130029d9cdbb5f6cbc711523763169957bdc7f7'}]
+Assembled Serein
+Running tests/subscriptions.py
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+Subscriptions active False proxy saw ad/tracker [True, True] counters [0, 0, 0, 0]
+Banner, manual element, ordinary content visibility [True, True, True]
+Subscriptions active True proxy saw ad/tracker [False, False] counters [1, 2, 0, 0]
+Banner, manual element, ordinary content visibility [False, False, True]
+Running tests/network.py
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+GET ['/page0', '/good.js', '/test.js?token=not-audit', '/favicon.ico'] state [[0, 0, 0, 0], None, []]
+GET ['/page1', '/good.js'] state [[0, 0, 2, 0], None, [{'time': 1797172917229, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}, {'time': 1797172917222, 'site': '127.0.0.1', 'host': 'localhost', 'reason': 3}, {'time': 1797172917219, 'site': '127.0.0.1', 'host': 'localhost', 'reason': 3}, {'time': 1797172917218, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}]]
+GET ['/page2', '/good.js', '/test.js?token=not-audit'] state [[0, 0, 2, 0], None, [{'time': 1797172917329, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}, {'time': 1797172917320, 'site': '127.0.0.1', 'host': 'localhost', 'reason': 0}, {'time': 1797172917319, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}, {'time': 1797172917304, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}]]
+GET ['/page3', '/good.js', '/test.js?token=not-audit'] state [[0, 0, 2, 0], None, [{'time': 1797172917423, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}, {'time': 1797172917417, 'site': '127.0.0.1', 'host': 'localhost', 'reason': 0}, {'time': 1797172917417, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}, {'time': 1797172917402, 'site': '127.0.0.1', 'host': '127.0.0.1', 'reason': 0}]]
+GET ['/page4', '/good.js'] state [[0, 0, 2, 2], None, []]
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+GET ['/page5', '/good.js', '/favicon.ico'] state [[0, 0, 2, 2], None, []]
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+After private exit [[0, 0, 2, 2], '||localhost^', False]
+GET ['/page6', '/good.js', '/favicon.ico'] state [[0, 0, 4, 2], None, []]
+Network, persistence and private-mode checks passed
+Running tests/ui.py
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+privacy prefs [False, False, False, False, True, True, False]
+search GET ['/page77', '/good.js', '/favicon.ico']
+tabs ['http://127.0.0.1:54400/page77', 'chrome://serein/content/home.html']
+new tab chrome://serein/content/home.html
+data ['<temporary-profile>', '1 个网站 · 1 个 Cookie · 0 KiB 网站存储（不含缓存和 Cookie）', '127.0.0.11 Cookie0 KiB删除', '']
+Home, tabs, navigation, settings, site storage and audit UI passed
+Running tests/data.py
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+GET ['/page8', '/good.js', '/test.js?token=not-audit', '/favicon.ico'] state [[0, 0, 0, 0], None, []]
+Local cookies before and after site removal [1, 0]
+Bookmark HTML export, removal and merge import passed
+Running tests/backup.py
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+{'applicationType': 'gecko', 'marionetteProtocol': 3}
+Browser 162.0
+Tabs 1
+Verified encrypted profile round trip, 60 files, browser restart, lock, truncation and overwrite checks
+Running tools/package.py
+Verified installer payload and overwrite protection
+Serein-0.1-win64-Setup.exe 156839424 0c3cd28d12d63e89e7c25610cc28d9a5099e942aff298973be78a0ee7937e8b4
+All local tests completed

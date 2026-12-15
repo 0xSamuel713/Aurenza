@@ -1,0 +1,47 @@
+[
+  {
+    "video": "QCB3xDd8LRo",
+    "status": "OK",
+    "stream": true,
+    "breaks": false,
+    "slots": 0,
+    "controls": true,
+    "paused": true,
+    "captions": 2,
+    "warning": false,
+    "initialized": true,
+    "same": true,
+    "players": 1,
+    "errors": 0
+  },
+  {
+    "video": "jNQXAC9IVRw",
+    "status": "OK",
+    "stream": true,
+    "breaks": false,
+    "slots": 0,
+    "controls": true,
+    "paused": true,
+    "captions": 2,
+    "warning": false,
+    "initialized": true,
+    "same": true,
+    "players": 2,
+    "errors": 0
+  },
+  {
+    "video": "QCB3xDd8LRo",
+    "status": "OK",
+    "stream": true,
+    "breaks": false,
+    "slots": 0,
+    "controls": true,
+    "paused": true,
+    "captions": 2,
+    "warning": false,
+    "initialized": true,
+    "same": true,
+    "players": 3,
+    "errors": 0
+  }
+]

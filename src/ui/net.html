@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Aurenza · 网络防护</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://serein; style-src chrome://serein; img-src chrome://serein; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="net.svg"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="net.css"><script src="net.js" defer></script></head>
+<body><main>
+<header><div id="brand"><img width="30" src="net.svg" alt="">网络防护</div><div class="tools"><small>当前浏览器资料</small><button id="home">返回首页</button></div></header>
+<div id="message" role="status"></div>
+<section id="torSession" class="box" hidden><h2>Tor 独立隐私会话</h2><p id="torState"></p><p>使用独立临时资料。联网会让入口看到当前 IP，运营商可观察到 Tor 连接。Aurenza 的指纹、隔离和更新机制与 Tor Browser 有差异。请勿依赖它保护高风险身份。关闭所有此会话窗口后清理资料。</p><div class="tools"><button class="primary" id="torConnect" hidden>允许本次 Tor 联网</button><button id="renew" hidden>请求新线路</button><button id="end">结束此会话</button></div></section>
+<div id="content" hidden>
+<section class="overview">
+<div><small id="scope"></small><h1 id="state"></h1><div id="target"></div></div>
+<div class="tools"><button id="pause">断开并锁定</button><button id="release">恢复原有网络</button></div>
+<div class="metrics"><div>最近握手<b id="hand"></b></div><div>接收 / 发送<b id="volume"></b></div><div>隧道速率<b id="speed"></b></div><div>TCP 连接<b id="streams"></b></div></div>
+</section>
+<nav><button data-page="servers">服务器</button><button data-page="policy">防火墙与分流</button><button data-page="dns">安全 DNS</button><button data-page="monitor">连接记录</button><button data-page="diagnose">诊断与隐私</button></nav>
+<section id="servers">
+<article class="box"><h2>我的服务器</h2><div id="list"></div>
+<p>连接仅影响本资料下由 Gecko 处理的网页请求。普通代理不提供 VPN 加密。WireGuard 的最近握手不能证明出口仍然可达。普通窗口阻止 .onion 请求。</p><button id="newTor">新建独立 Tor 窗口</button><p>使用单独的临时资料和 Tor 进程，默认禁止联网。独立窗口不继承当前资料的代理、分流或 VPN。</p></article>
+<article class="box"><h2>添加服务器</h2>
+<div class="pair"><label>名称<input id="name" maxlength="48" autocomplete="off"></label><label>协议<select id="type"><option value="wg">WireGuard · 浏览器隧道</option><option value="socks">SOCKS5 代理</option><option value="http">HTTP 代理</option><option value="https">HTTPS 代理</option><option value="socks4">SOCKS4 代理</option></select></label></div>
+<div id="wire"><p>导入单个 Peer 的 .conf，要求 IP 端点、Address、DNS 和 AllowedIPs。脚本、域名端点与未知字段会被拒绝。私钥不显示，文件保留在原处。</p>
+<button id="import" class="primary">选择 WireGuard 文件并保存</button></div>
+<div id="proxy" hidden><div class="pair"><label>代理 IP<input id="host" autocomplete="off"></label><label>端口<input type="number" id="port" min="1" max="65535"></label></div>
+<div class="pair" id="auth"><label>用户名（可选）<input id="user" autocomplete="off"></label><label>密码<input id="password" type="password" autocomplete="new-password"></label></div>
+<p>仅 SOCKS5 支持在此保存认证。SOCKS4 需要本地解析，可能暴露 DNS。普通 HTTP 和 SOCKS 连接不加密代理链路。</p>
+<button id="saveProxy" class="primary">加密保存代理</button></div></article></section>
+<section id="policy" hidden>
+<article class="box"><h2>出站防火墙</h2><label>保护等级<select id="mode"><option value="1">标准 · 使用拒绝规则</option><option value="2">加强 · 额外拦截第三方与 HTTPS 降级重定向</option><option value="3">最高 · 仅允许白名单，拦截降级</option><option value="4">自定义 · 仅应用显式规则</option></select></label>
+<label>每行一条，拒绝优先。域名含子域。IP 和 CIDR 网段只匹配网址中的字面地址，不主动解析域名。
+<textarea id="filters" rows="6" maxlength="32000" placeholder="deny example.org&#10;deny :8080&#10;deny 192.0.2.0/24&#10;deny 2001:db8::/32&#10;allow docs.example.net"></textarea></label>
+<div class="tools"><input id="temporary" placeholder="临时拒绝的域名或 IP"><button id="ban">阻止 15 分钟</button></div>
+<div id="bans"></div></article>
+<article class="box"><h2>路由范围</h2><p>分流匹配每个请求的目标主机。页面和子资源可能使用不同的出口。隐私窗口不使用直连列表。</p>
+<select id="split"><option value="all">全部请求走选定连接</option><option value="include">仅列表内走选定连接，其余直接连接</option><option value="exclude">列表内直接连接，其余走选定连接</option></select>
+<textarea id="sites" rows="4" placeholder="每行一个域名、IP 或 CIDR 网段"></textarea>
+<label><input id="local" type="checkbox">允许 127.0.0.1 与 ::1 直连，包括本地 AI、开发和钱包测试服务。锁定期间也可访问</label>
+<label><input id="retry" type="checkbox">WireGuard 服务故障时尝试重启，保持路由锁</label></article>
+<div class="tools actions"><button id="apply" class="primary">应用规则</button><button id="reset">恢复默认规则</button><button id="export">导出规则</button><button id="restore">导入规则</button></div>
+<p>仅导出已保存的防火墙和分流配置。明文文件包含域名，不含服务器、认证和私钥。</p></section>
+<section id="dns" hidden><article class="box"><h2>DNS 解析</h2><p id="dnsState"></p>
+<label>解析方式<select id="resolver"><option value="">系统 DNS</option><option value="https://cloudflare-dns.com/dns-query">Cloudflare</option><option value="https://dns.google/dns-query">Google</option><option value="https://dns.quad9.net/dns-query">Quad9</option><option value="https://dns.adguard-dns.com/dns-query">AdGuard</option><option value="custom">自建或自定义 DoH</option></select></label>
+<label>DoH 地址<input id="uri" type="url"></label>
+<p>严格 DoH 模式使用 Gecko 的 TRR-only。解析服务本身和系统保留域可能有例外。选择外部解析器将向其提供所查询域名。使用 WireGuard 时由隧道内指定的 DNS 处理。</p>
+<div class="tools"><button id="applyDNS" class="primary">应用 DNS</button><button id="clearDNS">清除 DNS 缓存</button></div></article></section>
+<section id="monitor" hidden><article class="box"><h2>浏览器请求</h2>
+<p>仅在本机内存记录主机、端口、协议、路由决策、状态、时间与可用的传输元数据。不记录查询参数或请求正文。最多 300 条，15 分钟自动清理。跳过隐私窗口。</p>
+<div class="tools"><button id="log" class="primary"></button><button id="clear">清除</button><input type="search" id="filter" placeholder="域名、IP、协议、端口、状态或路由"></div>
+<p id="totals"></p><div id="rows"></div></article></section>
+<section id="diagnose" hidden><article class="box"><h2>当前路由检查</h2><div id="report"></div>
+<p>这里显示本机设置和路由决策。不能证明所有流量都受保护。浏览器路由锁不替代 Windows 防火墙，已有连接、其他应用或绕开 Gecko 的通信不在保证范围内。</p>
+<div class="tools"><input id="checkHost" placeholder="要检查的域名或 IP"><button id="check">检查路径，不发请求</button></div><output id="result"></output>
+</article><article class="box"><h2>单次外部 IP 检查</h2>
+<p>仅在确认后访问 api64.ipify.org。服务会获得请求出口 IP，结果只适用于本次请求。检查可能因规则、DNS 或代理失败。</p>
+<button id="ip">授权并检查</button><output id="public"></output></article></section>
+</div></main></body></html>

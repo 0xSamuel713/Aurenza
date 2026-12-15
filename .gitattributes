@@ -1,0 +1,4 @@
+filters/*.txt -text
+*.rush text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf

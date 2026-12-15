@@ -1,0 +1,233 @@
+[
+  {
+    "page": "example",
+    "url": "https://example.org/",
+    "host": "example.org",
+    "title": "Example Domain",
+    "text": 917,
+    "ms": 131,
+    "status": 200,
+    "resources": 1,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 1.34,
+    "rss": 697.6,
+    "cpu": 0.484,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Firefox",
+    "host": "en.wikipedia.org",
+    "title": "Firefox - Wikipedia",
+    "text": 126900,
+    "ms": 413,
+    "status": 200,
+    "resources": 41,
+    "video": 1,
+    "adSlots": 0,
+    "seconds": 1.81,
+    "rss": 905.9,
+    "cpu": 2.656,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "news",
+    "url": "https://www.theguardian.com/international",
+    "host": "www.theguardian.com",
+    "title": "Latest news, sport and opinion from the Guardian",
+    "text": 18039,
+    "ms": 2409,
+    "status": 200,
+    "resources": 92,
+    "video": 4,
+    "adSlots": 0,
+    "seconds": 3.52,
+    "rss": 1067.4,
+    "cpu": 3.281,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "youtube",
+    "url": "https://www.youtube.com/",
+    "host": "www.youtube.com",
+    "title": "YouTube",
+    "text": 149,
+    "ms": 1272,
+    "status": 200,
+    "resources": 35,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 2.67,
+    "rss": 1170.7,
+    "cpu": 3.781,
+    "blocked": [
+      4,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "search",
+    "url": "https://www.youtube.com/results?search_query=gecko+browser",
+    "host": "www.youtube.com",
+    "title": "gecko browser - YouTube",
+    "text": 1399,
+    "ms": 1514,
+    "status": 200,
+    "resources": 23,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 3.59,
+    "rss": 1284.3,
+    "cpu": 8.766,
+    "blocked": [
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "watch",
+    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw&autoplay=0",
+    "host": "www.youtube.com",
+    "title": "Me at the zoo - YouTube",
+    "text": 11,
+    "ms": 2088,
+    "status": 200,
+    "resources": 36,
+    "video": 1,
+    "adSlots": 0,
+    "seconds": 3.39,
+    "rss": 1292.4,
+    "cpu": 8.906,
+    "blocked": [
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "facebook",
+    "url": "https://www.facebook.com/",
+    "host": "www.facebook.com",
+    "title": "Facebook - 登录或注册",
+    "text": 334,
+    "ms": 1284,
+    "status": 200,
+    "resources": 25,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 2.33,
+    "rss": 1230.4,
+    "cpu": 5.328,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "instagram",
+    "url": "https://www.instagram.com/",
+    "host": "www.instagram.com",
+    "title": "Instagram",
+    "text": 199,
+    "ms": 1027,
+    "status": 200,
+    "resources": 40,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 2.27,
+    "rss": 1101.2,
+    "cpu": 2.703,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "tiktok",
+    "url": "https://www.tiktok.com/",
+    "host": "www.tiktok.com",
+    "title": "",
+    "text": 14,
+    "ms": 193,
+    "status": 200,
+    "resources": 5,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 1.33,
+    "rss": 1072.5,
+    "cpu": 2.141,
+    "blocked": [
+      0,
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "twitch",
+    "url": "https://www.twitch.tv/",
+    "host": "www.twitch.tv",
+    "title": "Twitch",
+    "text": 22,
+    "ms": 1047,
+    "status": 200,
+    "resources": 137,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 2.31,
+    "rss": 1263.1,
+    "cpu": 4.703,
+    "blocked": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "dailymotion",
+    "url": "https://www.dailymotion.com/",
+    "host": "www.dailymotion.com",
+    "title": "Dailymotion",
+    "text": 0,
+    "ms": 3962,
+    "status": 200,
+    "resources": 17,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 4.97,
+    "rss": 1098.4,
+    "cpu": 1.359,
+    "blocked": [
+      1,
+      9,
+      0,
+      0
+    ]
+  }
+]

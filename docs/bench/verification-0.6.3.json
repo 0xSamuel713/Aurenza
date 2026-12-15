@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "version": "0.6.3",
+  "suite": "tools/verify.py",
+  "result": "All local tests completed",
+  "scripts": [
+    "tests/subscriptions.py",
+    "tests/network.py",
+    "tests/ui.py",
+    "tests/data.py",
+    "tests/backup.py",
+    "tests/shields.py",
+    "tests/tabs.py",
+    "tests/context.py",
+    "tests/interaction.py",
+    "tests/video.py",
+    "tests/keys.py",
+    "tests/center.py",
+    "tests/sync.py",
+    "tests/privacy.py",
+    "tests/peer.py",
+    "tests/wallet.py",
+    "tests/provider.py",
+    "tests/wallet_io.py",
+    "tests/wallet_ui.py",
+    "tests/wallet_crash.py",
+    "tests/ai.py",
+    "tests/ai_ui.py",
+    "tests/ai_guard.py",
+    "tests/tunnel.py",
+    "tests/routes.py",
+    "tests/routing_integration.py",
+    "tests/tor_local.py",
+    "tests/repairs.py",
+    "tests/phase062.py",
+    "tests/brand.py"
+  ],
+  "policyChecks": 40686,
+  "finalRebuild": "Assembled Aurenza",
+  "finalUI": "Home, tabs, navigation, settings, site storage and audit UI passed",
+  "finalUIFilesMatch": true,
+  "mozillaExeMatchesOriginal": true,
+  "installer": "Aurenza-0.6.3-win64-Setup.exe",
+  "sizeBytes": 167243264,
+  "sha256": "2a4a2976cb14e6fb3bd8dc93ba46b2d5c566b557e26260dd65f25728a1c47938",
+  "packageResult": "Verified installer payload and overwrite protection",
+  "normalWindow": {
+    "profile": "Aurenza063",
+    "title": "Aurenza · 新标签页 — Aurenza",
+    "responding": true,
+    "appId": "Aurenza.Browser.Desktop",
+    "differentPixelsVsLauncher": [
+      0,
+      0
+    ],
+    "differentPixelsVsGecko": [
+      956,
+      244
+    ]
+  },
+  "shortcut": "Shortcut icon, target and taskbar identity verified",
+  "isolatedWindowChecks": [
+    "Group Aurenza.Browser.Desktop. Big / small pixels different vs launcher 0 0. vs Gecko 956 244",
+    "Group Aurenza.Browser.Desktop. Big / small pixels different vs launcher 0 0. vs Gecko 956 244"
+  ],
+  "isolatedProfilesRemoved": 2,
+  "publicTor": false
+}

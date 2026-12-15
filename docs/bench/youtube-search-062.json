@@ -1,0 +1,41 @@
+[
+  {
+    "ready": true,
+    "sameDocument": true,
+    "ordinary": 26,
+    "changed": true,
+    "visible": 16,
+    "visibleAds": 0,
+    "renderers": 16,
+    "api": 0,
+    "term": "laptop",
+    "removed": 0,
+    "errors": 0
+  },
+  {
+    "ready": true,
+    "sameDocument": true,
+    "ordinary": 280,
+    "changed": true,
+    "visible": 20,
+    "visibleAds": 0,
+    "renderers": 20,
+    "api": 1,
+    "term": "firefox browser",
+    "removed": 5,
+    "errors": 0
+  },
+  {
+    "ready": true,
+    "sameDocument": true,
+    "ordinary": 167,
+    "changed": true,
+    "visible": 20,
+    "visibleAds": 0,
+    "renderers": 20,
+    "api": 2,
+    "term": "computer monitor",
+    "removed": 3,
+    "errors": 0
+  }
+]

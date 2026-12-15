@@ -1,0 +1,152 @@
+{
+  "start": "user gesture",
+  "samples": [
+    {
+      "second": 0.490504,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 7
+    },
+    {
+      "second": 2.503517,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 37
+    },
+    {
+      "second": 4.503087,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 67
+    },
+    {
+      "second": 6.492299,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 97
+    },
+    {
+      "second": 8.51977,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 127
+    },
+    {
+      "second": 10.51301,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 158
+    },
+    {
+      "second": 12.502233,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 188
+    },
+    {
+      "second": 14.530736,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 218
+    },
+    {
+      "second": 16.529154,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 248
+    },
+    {
+      "second": 18.530755,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 278
+    },
+    {
+      "second": 19.013042,
+      "duration": 19.013042,
+      "ready": 2,
+      "ended": true,
+      "paused": true,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 284
+    }
+  ],
+  "blocked": {
+    "total": 11,
+    "ads": 6,
+    "trackers": 5,
+    "manual": 0,
+    "scripts": 1,
+    "bytes": 211127,
+    "ms": 201,
+    "samples": 9,
+    "cookies": 0,
+    "fingerprints": 0,
+    "stripped": 0,
+    "playerResponses": 1,
+    "adCards": 0
+  }
+}

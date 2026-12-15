@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Aurenza · AI 助手</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://serein; style-src chrome://serein; img-src chrome://serein data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="ai.svg"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="ai.css">
+<script src="ai-files.js" defer></script><script src="ai.js" defer></script></head>
+<body><main>
+<header><div id="brand"><img src="ai.svg" width="28" alt="">Aurenza AI</div>
+<div class="line"><button id="expand" title="在标签页展开" hidden>展开</button><button id="hide" hidden>收起</button>
+<label id="power"><input type="checkbox" id="enabled">启用</label></div></header>
+<div id="status" role="status"></div>
+<div id="workspace" hidden>
+<nav><button data-view="chat">助手</button><button data-view="settings">模型</button><button data-view="library">资料</button><button data-view="privacy">隐私</button><button data-view="actions">操作</button></nav>
+<section id="chat">
+<div class="bar"><span id="identity"></span><button id="fresh">新对话</button></div>
+<div id="stream"><div id="welcome">
+<div class="emblem"><img src="ai.svg" width="38" alt=""></div><h1>从一份资料开始</h1>
+<p id="hint"></p></div><div id="turns"></div><div id="partial" hidden></div></div>
+<div class="composer">
+<div id="attachments"></div>
+<div class="tools"><select id="kind" aria-label="网页来源"><option value="1">网页正文</option><option value="2">选中文字</option><option value="3">表格</option><option value="4">已加载字幕</option><option value="5">PDF 文本</option><option value="6">可见区域截图</option></select>
+<button id="capture">添加当前页</button><button id="pick">添加文件</button></div>
+<p id="attachNote">切换标签页逐个添加，可比较多个来源。仅在侧边栏读取当前网页。</p>
+<textarea id="query" autocomplete="off" placeholder="输入问题或查找原文关键词…" rows="3"></textarea>
+<div class="tools"><select id="task" aria-label="任务"></select>
+<label><input type="checkbox" id="kb">查知识库</label><button class="primary" id="send">发送</button><button id="stop" hidden>停止</button></div>
+</div>
+<div class="tools"><button id="regenerate">重试上一轮</button><button id="remember">保存对话</button><button id="export">导出</button></div>
+</section>
+<section id="settings" hidden>
+<h1>模型与服务</h1><p>默认使用本机算法摘录原文。切换隐私模式后，请先应用设置再查询列表。配置模型后才能生成回答。服务地址填 API 基础路径，勿在网址中写入密钥。</p>
+<article class="box">
+<div class="tools"><select id="saved" aria-label="已保存模型"></select><button id="forget">移除配置</button></div>
+<label>隐私模式<select id="mode"><option>仅本地</option><option>混合 · 手动切换</option><option>云端</option></select></label>
+<label>服务商<select id="provider"></select></label>
+<div id="remote">
+<label>API 基础地址<input id="endpoint" type="url" placeholder="http://127.0.0.1:1234/v1"></label>
+<label>API Key<input type="password" id="key" autocomplete="new-password" placeholder="本地服务通常留空"></label>
+<label>模型名称<input id="model" list="models" placeholder="从服务查询或手动指定"><datalist id="models"></datalist></label>
+<button id="discover">查询模型列表</button><button id="stopModels" hidden>取消请求</button>
+<div class="pair"><label>上下文预算<input type="number" id="context"></label><label>输出上限<input type="number" id="tokens"></label><label>温度<input type="number" step="0.1" id="temp"></label><label>超时（秒）<input type="number" id="timeout"></label></div>
+<label><input id="streaming" type="checkbox">流式响应</label>
+<label><input id="vision" type="checkbox">所选模型支持图片</label>
+<details id="cost"><summary>云端预算 · 美元</summary>
+<p>需手动填写真实单价。此处仅估算，不代替服务商的计费上限。</p>
+<div class="pair"><label>输入 / 百万 tokens<input type="number" id="input"></label><label>输出 / 百万 tokens<input type="number" id="output"></label><label>每日上限<input type="number" id="day"></label><label>每月上限<input type="number" id="month"></label></div></details>
+</div>
+<label>自定义指令<textarea id="instructions" rows="3" maxlength="4000"></textarea></label>
+<label><input type="checkbox" id="auto">自动保存完成的对话</label>
+<label><input type="checkbox" id="agent">允许人工预览操作</label>
+<button id="save" class="primary">应用设置</button>
+</article>
+<article class="box"><h2>本地 GGUF</h2><p>登记本地文件，不复制或下载。只登记你信任且获准使用的模型。首次登记计算 SHA-256，加载前重新校验。</p>
+<div class="tools"><button id="gguf">登记文件</button><button id="device">检测设备</button></div>
+<output id="hardware"></output>
+<label>已核对主程序哈希的运行库<select id="runtime"></select></label><div id="files"></div><button id="unload" hidden>停止托管进程</button>
+</article>
+<article class="box" id="layout"><h2>侧边栏</h2><label>宽度<input id="width" type="range" min="320" max="740" step="10"></label><label><input id="left" type="checkbox">放在左侧</label></article>
+</section>
+<section id="library" hidden><h1>我的资料</h1>
+<p>可保存 80 条对话、200 条知识和 16 个连接。达到上限后仍可更新已有条目，新增前请先导出并清理。仅在本机保存。知识条目不会自动发给模型。勾选查知识库时按关键词检索，发送前展示片段。</p>
+<input type="search" id="filter" placeholder="搜索历史与知识库">
+<article class="box"><h2>已保存的对话</h2><div id="history"></div></article>
+<article class="box"><h2>从本机文件夹建立索引</h2>
+<p>只列出当前目录中的 TXT、MD、CSV、VTT 和 SRT。勾选并确认后，才读取和加密保存文本快照。不会自动跟踪目录或发送给模型。每次最多 50 份，共 4 MiB，每份最多 64,000 字符。请勿选择包含密钥或个人信息的文件。</p>
+<button id="findFolder">选择文件夹</button><div id="folderReview" hidden>
+<div id="folderFiles" class="scroll"></div>
+<div class="tools"><button id="indexFiles">将所选内容加入知识库</button><button id="cancelFolder">取消</button></div>
+</div></article>
+<article class="box"><h2>个人知识库</h2><div id="knowledge"></div>
+<label>标题<input id="title" maxlength="120"></label><textarea id="note" rows="4" placeholder="输入要记住的内容"></textarea>
+<button id="saveNote">保存条目</button><button id="resetNote">新条目</button></article>
+<div class="tools"><button id="clearMemory">清空历史与知识库</button><button id="backup">导出资料</button><button id="restore">导入资料</button></div></section>
+<section id="privacy" hidden><h1>数据透明度</h1>
+<p>AI 不会自动遍历网页、文件夹、隐私窗口或钱包。仅本地模式不直连云端，仍需确认自己的本机服务不会转发内容。第三方可能保留或利用提交的数据，具体取决于其条款。</p>
+<article class="box"><h2>用量与估算费用</h2><output id="summary"></output><p>按 UTC 分日。图片按 4096 个输入 tokens 估算，实际计费可能更高。未返回用量的请求不计入已知 token 总数。未完成的云端请求保留估算额度。</p></article>
+<article class="box"><h2>最近 200 条记录</h2><p>记录时间、来源类型、网站域名、模型和用量。此记录不保存文件路径、正文、请求头或密钥。</p><button id="clearLog">删除日志</button><div id="audit"></div></article></section>
+<section id="actions" hidden><h1>操作预览</h1><p>只能由你输入操作。网页、文件和模型回复均不能发起操作。书签与查找作用于侧边栏当前网页。</p>
+<article class="box"><select id="action"><option>打开网址</option><option>用首页首选引擎搜索</option><option>收藏当前网页</option><option>在当前网页查找</option></select>
+<input id="target" placeholder="网址或关键词"><button id="preview" class="primary">预览操作</button></article></section>
+</div>
+<dialog id="review"><h2 id="question"></h2><p id="destination"></p><pre id="payload"></pre><img id="photo" hidden alt="即将发送的图片"><div class="tools"><button id="deny">取消</button><button class="primary" id="approve">确认发送</button></div></dialog>
+</main></body></html>

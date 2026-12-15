@@ -1,0 +1,128 @@
+[
+  {
+    "page": "example",
+    "url": "https://example.org/",
+    "host": "example.org",
+    "title": "Example Domain",
+    "text": 917,
+    "ms": 139,
+    "status": 200,
+    "resources": 1,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 1.33,
+    "rss": 701.5,
+    "cpu": 0.406,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Firefox",
+    "host": "en.wikipedia.org",
+    "title": "Firefox - Wikipedia",
+    "text": 130198,
+    "ms": 514,
+    "status": 200,
+    "resources": 40,
+    "video": 1,
+    "adSlots": 0,
+    "seconds": 1.77,
+    "rss": 909.6,
+    "cpu": 3.141,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "news",
+    "url": "https://www.theguardian.com/international",
+    "host": "www.theguardian.com",
+    "title": "Latest news, sport and opinion from the Guardian",
+    "text": 17858,
+    "ms": 1081,
+    "status": 200,
+    "resources": 102,
+    "video": 4,
+    "adSlots": 0,
+    "seconds": 2.38,
+    "rss": 1085.9,
+    "cpu": 4.547,
+    "blocked": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "youtube",
+    "url": "https://www.youtube.com/",
+    "host": "www.youtube.com",
+    "title": "YouTube",
+    "text": 58,
+    "ms": 1337,
+    "status": 200,
+    "resources": 29,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 2.67,
+    "rss": 1363.8,
+    "cpu": 4.031,
+    "blocked": [
+      4,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "search",
+    "url": "https://www.youtube.com/results?search_query=gecko+browser",
+    "host": "www.youtube.com",
+    "title": "gecko browser - YouTube",
+    "text": 1684,
+    "ms": 1648,
+    "status": 200,
+    "resources": 23,
+    "video": 0,
+    "adSlots": 0,
+    "seconds": 3.56,
+    "rss": 1121.3,
+    "cpu": 3.109,
+    "blocked": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "page": "watch",
+    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw&autoplay=0",
+    "host": "www.youtube.com",
+    "title": "Me at the zoo - YouTube",
+    "text": 11,
+    "ms": 1771,
+    "status": 200,
+    "resources": 42,
+    "video": 1,
+    "adSlots": 0,
+    "seconds": 3.05,
+    "rss": 1205.0,
+    "cpu": 4.547,
+    "blocked": [
+      4,
+      0,
+      0,
+      0
+    ]
+  }
+]

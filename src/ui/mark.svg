@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Aurenza</title>
+  <defs>
+    <path id="tile" d="M254 5C367 5 411 5 451 37C503 78 507 119 507 256S503 434 451 475C411 507 367 507 254 507S101 507 61 475C9 434 5 393 5 256S9 78 61 37C101 5 141 5 254 5Z"/>
+    <clipPath id="face"><use href="#tile"/></clipPath>
+    <linearGradient id="sea" x1=".16" y1="0" x2=".74" y2="1">
+      <stop stop-color="#14cfba"/><stop offset=".32" stop-color="#057a9a"/><stop offset=".66" stop-color="#093975"/><stop offset="1" stop-color="#151343"/>
+    </linearGradient>
+    <radialGradient id="flare" cx=".91" cy=".15" r=".83">
+      <stop stop-color="#9ebfff"/><stop offset=".3" stop-color="#5267f4"/><stop offset=".71" stop-color="#084ecb" stop-opacity=".6"/><stop offset="1" stop-color="#096378" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tide" cx=".1" cy=".95" r=".72">
+      <stop stop-color="#86ffeb"/><stop offset=".34" stop-color="#00d2d9" stop-opacity=".86"/><stop offset="1" stop-color="#0764b9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".42" y2="1">
+      <stop stop-color="white"/><stop offset=".26" stop-color="#a8ecff" stop-opacity=".16"/><stop offset=".68" stop-color="#040e3c" stop-opacity=".35"/><stop offset="1" stop-color="#a4ccff"/>
+    </linearGradient>
+    <linearGradient id="silver" x1=".2" y1=".16" x2=".47" y2=".95">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#e6fffd"/><stop offset="1" stop-color="#95efe9"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".32" y1="0" x2=".67" y2="1">
+      <stop stop-color="#b9faff"/><stop offset=".25" stop-color="#51f3ec"/><stop offset=".6" stop-color="#11badf"/><stop offset="1" stop-color="#6e8dff"/>
+    </linearGradient>
+    <linearGradient id="wave" x1=".15" y1="1" x2=".94" y2=".03">
+      <stop stop-color="#48dce4"/><stop offset=".4" stop-color="#a7fffa"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="sheen" x2=".45" y2="1">
+      <stop stop-color="#fff" stop-opacity=".62"/><stop offset=".65" stop-color="#91e9ff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/>
+    </linearGradient>
+    <filter id="depth" x="-.4" y="-.4" width="1.8" height="2"><feGaussianBlur stdDeviation="11"/></filter>
+  </defs>
+  <use href="#tile" fill="url(#sea)"/>
+  <g clip-path="url(#face)">
+    <path fill="url(#flare)" d="M0 0H512V512H0Z"/>
+    <path fill="url(#tide)" d="M0 0H512V512H0Z"/>
+    <path d="M-20 5H540V74C351 39 118 150-14 321Z" fill="url(#sheen)"/>
+    <path d="M-10 394C107 480 336 460 535 192V540H-10Z" fill="#3344fa" opacity=".24"/>
+    <path d="M-14 368C20 513 305 525 503 304C355 555 29 554-14 368Z" fill="url(#sheen)"/>
+    <use href="#tile" fill="none" stroke="#081447" stroke-width="19" opacity=".32" filter="url(#depth)"/>
+    <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="11"/>
+    <g fill="#031833" opacity=".46" filter="url(#depth)" transform="translate(1,13)">
+      <path d="M94 366 207 127Q255 51 304 127L418 366Q427 400 390 400H353L257 193 164 393H111Q84 389 94 366Z"/>
+      <path d="M117 390C230 247 339 358 430 241C367 393 225 312 117 390Z"/>
+    </g>
+    <path d="M207 126Q222 95 256 95T305 126L420 366Q434 397 401 397H379Q352 397 340 371L236 151Q226 133 207 126Z" fill="url(#fold)" stroke="#b3ffff" stroke-opacity=".75" stroke-width="2"/>
+    <path d="M267 98Q293 101 306 128L418 362C387 311 327 178 301 131Q288 105 267 98Z" fill="#fff" opacity=".72"/>
+    <path d="M91 365 207 126Q222 95 256 95T305 126L321 160Q289 121 258 187L169 373Q157 397 129 397H110Q77 397 91 365Z" fill="url(#silver)" stroke="white" stroke-width="2"/>
+    <path d="M93 365 208 127Q222 97 255 96Q227 103 213 131Z" fill="white"/>
+    <path d="M98 394C183 272 347 338 433 234C390 368 241 308 151 392Q126 401 98 394Z" fill="url(#wave)"/>
+    <path d="M99 392C185 271 347 337 433 234C365 339 185 281 99 392Z" fill="white"/>
+  </g>
+</svg>

@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: MPL-2.0
+// The Gecko adapter supplies integers, never URLs, cookies or pointers.
+// Levels: 0 = site bypass, 1 = Standard, 2 = Advanced, 3 = Maximum.
+fn api_level(global: int, site: int) -> int {
+    if site >= 0 && site <= 3 { return site; }
+    if global >= 1 && global <= 3 { return global; }
+    1
+}
+
+// Suffix matches are combined before deciding. A site bypass always wins.
+// Return: 0 pass, 1 ads, 2 trackers, 3 user rule, 4 third-party script.
+fn api_decide(level: int, matches: int, third: bool, document: bool, script: bool) -> int {
+    if level < 1 || level > 3 { return 0; }
+    if (matches & 128) != 0 || (third && (matches & 512) != 0) { return 0; }
+    if (matches & 64) != 0 || (third && (matches & 256) != 0) { return 3; }
+    // Built-in subscriptions may not suppress top-level navigation.
+    if document { return 0; }
+    if (matches & 16) != 0 || (third && (matches & 32) != 0) { return 0; }
+    if (matches & 1) != 0 || (third && (matches & 4) != 0) { return 1; }
+    if third && (matches & 10) != 0 { return 2; }
+    if level >= 2 && (matches & 2) != 0 { return 2; }
+    if level == 3 && third && script { return 4; }
+    0
+}
+
+// Bit 0: aggregate counters. Bit 1: opt-in, in-memory destination audit.
+// A missing or unrecognized browsing context is treated as private.
+fn api_record(private_id: int, audit: bool, reason: int) -> int {
+    if private_id != 0 { return 0; }
+    let mut mask = 0;
+    if audit { mask = 2; }
+    if reason > 0 && reason <= 4 { mask += 1; }
+    mask
+}
+
+// 5 = partition third-party storage, 1 = reject third-party cookies.
+fn api_cookies(level: int) -> int {
+    if level >= 2 { return 1; }
+    5
+}
+
+// Gecko controls: URL stripping, fingerprinting protection, WebRTC
+// default-interface only, resistFingerprinting, disable peer connections.
+fn api_controls(level: int) -> int {
+    if level == 3 { return 31; }
+    if level == 2 { return 7; }
+    1
+}
+
+fn api_rule(allow: bool, third: bool) -> int {
+    if allow {
+        if third { return 512; }
+        return 128;
+    }
+    if third { return 256; }
+    64
+}
+
+// CSS groups: 1 user selectors, 2 banners, 4 social ad containers.
+fn api_cosmetic(level: int) -> int {
+    if level == 0 { return 0; }
+    if level >= 2 { return 7; }
+    3
+}
+
+// Distinct Shields policies. Privacy and per-site caps remain independent.
+// Features: ads 1, first party 2, trackers 4, cosmetic 8, advanced CSS 16,
+// scriptlets 32, redirect/popup guard 64, aliases 128, dynamic scripts 256,
+// dynamic frames 512. Custom uses only explicitly selected bits.
+fn api_features(mode: int, custom: int, privacy: int) -> int {
+    if privacy == 0 || mode == 0 { return 0; }
+    if mode == 3 { return custom & 1023; }
+    if mode == 2 { return 255; }
+    if privacy >= 2 { return 95; }
+    77
+}
+
+// Typed decisions retain Phase 1 reason codes and explicit exception priority.
+fn api_network(features: int, user: int, subscription: int, third: bool, kind: int, risky: bool, maximum: bool) -> int {
+    if features == 0 || user == 2 { return 0; }
+    if user == 1 { return 3; }
+    if subscription == 3 { return 0; }
+    if kind == 1 {
+        if !risky || !third || (features & 64) == 0 { return 0; }
+    }
+    if subscription == 2 && (features & 4) != 0 {
+        if third || (features & 2) != 0 { return 2; }
+    }
+    if subscription == 1 && (features & 1) != 0 {
+        if third || (features & 2) != 0 { return 1; }
+    }
+    if third && kind == 2 && (maximum || (features & 256) != 0) { return 4; }
+    if third && kind == 3 && (features & 512) != 0 { return 3; }
+    0
+}
+
+// CNAME handling is deliberately restricted to first-party subresources.
+fn api_alias(features: int, third: bool, kind: int, private_id: int) -> bool {
+    (features & 128) != 0 && !third && kind != 1 && private_id == 0
+}
+
+// URL, FPP, ICE, RFP, no WebRTC, block 3P cookies, HTTPS,
+// tracking protection, no WebGL, bounce protection.
+fn api_privacy(level: int, custom: int) -> int {
+    if level == 4 { return custom & 1023; }
+    if level == 3 { return 1023; }
+    if level == 2 { return 743; }
+    707
+}
+
+// A temporary route lock always wins. Re-evaluate the current privacy
+// choice (including any changes during the lock) on explicit release.
+fn api_rtc_allowed(level: int, custom: int, keep_max: bool, locked: bool) -> bool {
+    if locked || level < 1 || level > 4 { return false; }
+    if level == 3 { return keep_max; }
+    (api_privacy(level, custom) & 16) == 0
+}
+
+// Keep exceptions for web resources independent of global Gecko preferences.
+fn api_site_privacy(level: int, site: int, flags: int) -> int {
+    if level != 4 { return api_level(level, site); }
+    if site >= 0 && site <= 3 { return site; }
+    if (flags & 32) != 0 { return 2; }
+    1
+}
+
+// No private or unattributed events. A background event needs system origin.
+fn api_monitor(private_id: int, page: bool, system: bool, audit: bool, stats: bool) -> int {
+    if private_id != 0 { return 0; }
+    if !page {
+        if system && audit { return 4; }
+        return 0;
+    }
+    let mut result = 0;
+    if audit { result += 2; }
+    if stats { result += 1; }
+    result
+}
+
+// Only explicit, trusted transfers. 0 local, 1 direct file, 2 self-hosted.
+fn api_transfer(mode: int, private_id: int, trusted: bool, approved: bool, secure: bool) -> bool {
+    if private_id != 0 || !approved || !trusted { return false; }
+    if mode == 1 { return true; }
+    mode == 2 && secure
+}
+
+fn api_expiry(minutes: int) -> int {
+    if minutes == 15 || minutes == 60 || minutes == 1440 || minutes == 10080 || minutes == 43200 { return minutes; }
+    0
+}
+
+// Known player ad metadata only. A custom policy must opt into site helpers.
+fn api_video(mode: int, features: int, enabled: bool) -> bool {
+    if !enabled || (features & 1) == 0 { return false; }
+    mode == 1 || mode == 2 || (mode == 3 && (features & 32) != 0)
+}
+
+// Strictly identified first-party ad routes must not depend on a list hit.
+// Preserve explicit allow rules, subscription exceptions and custom opt-out.
+fn api_video_request(mode: int, features: int, enabled: bool, user: int, subscription: int, document: bool, third: bool) -> bool {
+    !document && !third && user == 0 && subscription != 3 && api_video(mode, features, enabled)
+}
+
+// Phase 4. Read-only page access never confers signing authority.
+fn api_wallet(web3: bool, native: bool, private_window: bool, unlocked: bool, provider: bool) -> int {
+    if !web3 || !native || private_window { return 0; }
+    let mut flags = 1;
+    if unlocked { flags += 2; }
+    if provider { flags += 4; }
+    flags
+}
+
+fn api_release(chain: int, local_rpc: bool, unlocked: bool, watch: bool, simulated: bool, confirmed: bool, risky: bool, repeated: bool) -> bool {
+    if chain != 31337 || !local_rpc || !unlocked || watch { return false; }
+    simulated && confirmed && (!risky || repeated)
+}
+
+// 0 native, 1 token, 2 spending approval, 3 NFT operator, 4 NFT transfer.
+fn api_risk(kind: int, unlimited: bool, similar: bool, contract: bool) -> int {
+    if kind < 0 || kind > 4 { return 3; }
+    if unlimited || similar || kind == 3 || (kind == 0 && contract) { return 2; }
+    if kind > 0 { return 1; }
+    0
+}
+
+fn api_rpc(method: int, connected: bool, unlocked: bool, active: bool) -> int {
+    if !active { return 0; }
+    if method == 1 { return 1; }
+    if !unlocked { return 0; }
+    if method == 2 && !connected { return 2; }
+    if connected && (method == 2 || method == 3) { return 3; }
+    0
+}
+
+// Phase 5. Targets: 0 built-in extraction, 1 loopback, 2 remote HTTPS.
+// Modes: 0 local-only, 1 hybrid (explicit choice), 2 cloud.
+fn api_ai_route(mode: int, target: int, enabled: bool, private_window: bool, approved: bool, busy: bool) -> bool {
+    if !enabled || private_window || busy || !approved || mode < 0 || mode > 2 { return false; }
+    if target == 0 { return mode != 2; }
+    if target == 1 { return mode != 2; }
+    target == 2 && mode != 0
+}
+
+// No action or document access on behalf of untrusted content.
+fn api_ai_read(kind: int, active: bool, normal: bool, trusted: bool, consent: bool) -> bool {
+    active && normal && trusted && consent && kind >= 1 && kind <= 6
+}
+
+fn api_ai_action(kind: int, enabled: bool, direct: bool, approved: bool) -> bool {
+    enabled && direct && approved && kind >= 1 && kind <= 4
+}
+
+// Integer micro-USD, no floating-point rounding in the release decision.
+fn api_ai_budget(need: int, day_left: int, month_left: int, tokens: int, limit: int) -> bool {
+    need >= 0 && need <= day_left && need <= month_left && tokens > 0 && tokens <= limit
+}
+fn api_ai_fit(memory_mib: int, weights_mib: int, context: int) -> bool {
+    if memory_mib < 2048 || weights_mib <= 0 || context < 512 || context > 131072 { return false; }
+    weights_mib + 1024 + context / 4 < memory_mib * 3 / 4
+}
+// Phase 6. Network rules are ordered: explicit deny wins over allow.
+fn api_firewall(mode: int, deny: bool, allow: bool, third: bool, downgrade: bool, onion: bool) -> int {
+    if onion { return 1; }
+    if deny { return 2; }
+    if mode < 1 || mode > 4 { return 3; }
+    if (mode == 2 || mode == 3) && downgrade { return 4; }
+    if allow { return 0; }
+    if mode == 3 { return 5; }
+    if mode == 2 && third { return 6; }
+    0
+}
+// Output 0 inherit Gecko, 1 block, 2 explicit direct, 3 tunnel, 4 proxy.
+fn api_net_path(route: int, ready: bool, local: bool, direct: bool, include: bool, match_site: bool, private_window: bool) -> int {
+    if route == 0 { return 0; }
+    if !ready || route < 1 || route > 2 { return 1; }
+    if local { return 2; }
+    if !private_window && ((include && !match_site) || (direct && match_site)) { return 2; }
+    if route == 1 { return 3; }
+    4
+}
+fn api_net_state(running: bool, age: int, heartbeat: int) -> bool {
+    running && age >= 0 && age <= 180 && heartbeat >= 0 && heartbeat < 5
+}
+fn api_net_log(enabled: bool, private_window: bool, seconds: int) -> bool {
+    enabled && !private_window && seconds >= 0 && seconds < 900
+}
+fn main() {
+    api_firewall(1,false,false,false,false,false);
+    api_net_path(1,true,false,false,false,true,false);
+    api_net_state(true,1,1);
+    api_net_log(true,false,0);
+    api_ai_route(0,1,true,false,true,false);
+    api_ai_read(1,true,true,true,true);
+    api_ai_action(1,true,true,true);
+    api_ai_budget(1,2,3,1,2);
+    api_ai_fit(8000,3000,4096);
+    api_wallet(true,true,false,true,true);
+    api_release(31337,true,true,false,true,true,true,true);
+    api_risk(0,false,false,false);
+    api_rpc(1,false,false,true);
+    api_video(1, 77, true);
+    api_video_request(1,77,true,0,0,false,false);
+    api_rtc_allowed(3, 707, false, true);
+    api_site_privacy(4, -1, api_privacy(4, 32));
+    api_monitor(0, true, false, true, false);
+    api_transfer(1, 0, true, true, true);
+    api_expiry(60);
+    // Keep exported symbols reachable for the upstream analyzer.
+    api_decide(api_level(1, -1), api_rule(false, true), false, false, false);
+    api_record(1, false, 0);
+    api_cookies(1);
+    api_controls(1);
+    api_cosmetic(1);
+    api_network(api_features(1, 0, 1), 0, 1, true, 2, false, false);
+    api_alias(255, false, 2, 0);
+}

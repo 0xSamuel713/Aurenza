@@ -1,0 +1,58 @@
+{
+  "easylist": {
+    "rules": 58422,
+    "sha256": "9639e5f51d4a58fdeae52b00f90fa243d61e60af74a02614df0a63cf0244e9fe",
+    "version": "202612131511",
+    "ignored": 4138,
+    "duplicates": 1,
+    "elapsed": 0.52
+  },
+  "easyprivacy": {
+    "rules": 56946,
+    "sha256": "5bc63696baf524b388f6834db8610a021d3d82e3321ad2ee417fd846d144b120",
+    "version": "202612131511",
+    "ignored": 102,
+    "duplicates": 5,
+    "elapsed": 0.45
+  },
+  "lowe": {
+    "rules": 3575,
+    "sha256": "6b7df7fa2785a7927c9f77fdc30abc3dc294a00e6d233cebdf7fe6fc11e3858b",
+    "version": "Fri, 11 Dec 2026 08:29:11 GMT",
+    "ignored": 1,
+    "duplicates": 1,
+    "elapsed": 2.25
+  },
+  "fanboy": {
+    "rules": 4145,
+    "sha256": "065d323920795bc64f084b623521c84f2aa4a55edc832625ba94d82666bce5e0",
+    "version": "202612130435",
+    "ignored": 6728,
+    "duplicates": 37,
+    "elapsed": 0.31
+  },
+  "base": {
+    "rules": 81103,
+    "sha256": "2e9c97f4e4423ea1285304f2cdbee87830361acfaee8b40a13c4f24f8d3e32db",
+    "version": "2.5.11.29",
+    "ignored": 26671,
+    "duplicates": 860,
+    "elapsed": 2.33
+  },
+  "chinese": {
+    "rules": 11291,
+    "sha256": "2fc1f352b120c1f6a38201605fa2febee8d443e6701cb905851a44845d7fb9e6",
+    "version": "202612131512",
+    "ignored": 2155,
+    "duplicates": 0,
+    "elapsed": 1.16
+  },
+  "protection": {
+    "rules": 530863,
+    "sha256": "044154c783c725857cce518345df1dc68198bd4844a5b9a760016a5314aa4149",
+    "version": "2.1.17.74",
+    "ignored": 980,
+    "duplicates": 176,
+    "elapsed": 5.0
+  }
+}

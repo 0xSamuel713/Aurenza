@@ -1,0 +1,14 @@
+{
+ "policies":{
+   "DisableAppUpdate":true,
+   "DisableDefaultBrowserAgent":true,
+   "DisableTelemetry":true,
+   "DisableFirefoxStudies":true,
+   "DontCheckDefaultBrowser":true,
+   "OverrideFirstRunPage":"",
+   "OverridePostUpdatePage":"",
+   "UserMessaging":{"ExtensionRecommendations":false,"FeatureRecommendations":false,"UrlbarInterventions":false,"SkipOnboarding":true,"MoreFromMozilla":false,"Locked":true},
+   "FirefoxHome":{"SponsoredTopSites":false,"SponsoredStories":false,"Stories":false,"Weather":false,"Locked":true},
+   "GenerativeAI":{"Enabled":false,"Locked":true}
+ }
+}

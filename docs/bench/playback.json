@@ -1,0 +1,147 @@
+{
+  "start": "user gesture",
+  "samples": [
+    {
+      "second": 0.447926,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 7
+    },
+    {
+      "second": 2.473832,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 37
+    },
+    {
+      "second": 4.46439,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 67
+    },
+    {
+      "second": 6.452589,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 97
+    },
+    {
+      "second": 8.48266,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 127
+    },
+    {
+      "second": 10.473147,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 157
+    },
+    {
+      "second": 12.460624,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 187
+    },
+    {
+      "second": 14.494525,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 217
+    },
+    {
+      "second": 16.493194,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 247
+    },
+    {
+      "second": 18.493604,
+      "duration": 19.013042,
+      "ready": 4,
+      "ended": false,
+      "paused": false,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 277
+    },
+    {
+      "second": 19.013042,
+      "duration": 19.013042,
+      "ready": 2,
+      "ended": true,
+      "paused": true,
+      "ad": false,
+      "warning": false,
+      "width": 320,
+      "error": null,
+      "frames": 284
+    }
+  ],
+  "blocked": {
+    "total": 11,
+    "ads": 7,
+    "trackers": 4,
+    "manual": 0,
+    "scripts": 1,
+    "bytes": 203622,
+    "ms": 250,
+    "samples": 9
+  }
+}

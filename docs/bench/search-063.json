@@ -1,0 +1,42 @@
+{
+  "fresh": {
+    "app": "Aurenza",
+    "engine": "DuckDuckGo",
+    "privateEngine": "DuckDuckGo",
+    "appDefault": "DuckDuckGo",
+    "placeholder": "使用 DuckDuckGo 搜索，或者输入网址",
+    "home": "DuckDuckGo",
+    "title": "Aurenza · 新标签页",
+    "submission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test",
+    "privateSubmission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test"
+  },
+  "addressBar": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test",
+  "private": {
+    "app": "Aurenza",
+    "engine": "DuckDuckGo",
+    "privateEngine": "DuckDuckGo",
+    "appDefault": "DuckDuckGo",
+    "placeholder": "使用 DuckDuckGo 搜索，或者输入网址",
+    "home": "DuckDuckGo",
+    "title": "Aurenza · 新标签页",
+    "submission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test",
+    "privateSubmission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test"
+  },
+  "beforeUpgrade": [
+    "Serein",
+    "Google"
+  ],
+  "upgraded": {
+    "app": "Aurenza",
+    "engine": "DuckDuckGo",
+    "privateEngine": "DuckDuckGo",
+    "appDefault": "DuckDuckGo",
+    "placeholder": "使用 DuckDuckGo 搜索，或者输入网址",
+    "home": "DuckDuckGo",
+    "title": "Aurenza · 新标签页",
+    "submission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test",
+    "privateSubmission": "https://duckduckgo.com/?q=Aurenza+%E6%B5%8F%E8%A7%88+%2B+%26+test"
+  },
+  "previousCiphertextOpened": true,
+  "explicitChangeAfterRestart": "Google"
+}

@@ -1,0 +1,24 @@
+{
+  "seconds": 18,
+  "hosts": {},
+  "prefs": {
+    "datareporting.healthreport.uploadEnabled": false,
+    "datareporting.usage.uploadEnabled": false,
+    "toolkit.telemetry.enabled": false,
+    "app.shield.optoutstudies.enabled": false,
+    "browser.crashReports.unsubmittedCheck.autoSubmit2": false,
+    "browser.urlbar.suggest.quicksuggest.sponsored": false,
+    "browser.safebrowsing.phishing.enabled": true,
+    "browser.safebrowsing.malware.enabled": true,
+    "identity.fxaccounts.enabled": false
+  },
+  "manualListUpdate": [
+    {
+      "host": "easylist.to",
+      "type": "xmlhttprequest",
+      "state": "\u5b8c\u6210",
+      "bytes": 457597,
+      "https": true
+    }
+  ]
+}

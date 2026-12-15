@@ -1,0 +1,29 @@
+{
+  "workload": "One new Gecko profile with an extra 96 MiB of random bytes. One run each with other tests active. Wall time and ~15 ms process tree RSS sampling, including age. Shared pages can be counted twice.",
+  "rows": [
+    {
+      "version": "0.6.0",
+      "task": "save",
+      "wallMs": 4129,
+      "sampledPeakRSSMiB": 203.7
+    },
+    {
+      "version": "0.6.0",
+      "task": "restore",
+      "wallMs": 572,
+      "sampledPeakRSSMiB": 256.1
+    },
+    {
+      "version": "0.6.1",
+      "task": "save",
+      "wallMs": 4053,
+      "sampledPeakRSSMiB": 38.4
+    },
+    {
+      "version": "0.6.1",
+      "task": "restore",
+      "wallMs": 990,
+      "sampledPeakRSSMiB": 37.2
+    }
+  ]
+}

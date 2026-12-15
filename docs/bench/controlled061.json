@@ -1,0 +1,74 @@
+{
+  "firefox": {
+    "control": true,
+    "absent": [
+      "www.google-analytics.com",
+      "connect.facebook.net"
+    ],
+    "delivered": [
+      "adnxs.com",
+      "ad.doubleclick.net",
+      "static.doubleclick.net",
+      "ads.pubmatic.com",
+      "pagead2.googlesyndication.com",
+      "ads.yahoo.com",
+      "sb.scorecardresearch.com",
+      "pixel.quantserve.com"
+    ]
+  },
+  "ubo": {
+    "control": true,
+    "absent": [
+      "adnxs.com",
+      "ad.doubleclick.net",
+      "static.doubleclick.net",
+      "ads.pubmatic.com",
+      "pagead2.googlesyndication.com",
+      "ads.yahoo.com",
+      "www.google-analytics.com",
+      "sb.scorecardresearch.com",
+      "pixel.quantserve.com",
+      "connect.facebook.net"
+    ],
+    "delivered": []
+  },
+  "brave": {
+    "control": true,
+    "absent": [
+      "www.google-analytics.com",
+      "connect.facebook.net"
+    ],
+    "delivered": [
+      "adnxs.com",
+      "ad.doubleclick.net",
+      "static.doubleclick.net",
+      "ads.pubmatic.com",
+      "pagead2.googlesyndication.com",
+      "ads.yahoo.com",
+      "sb.scorecardresearch.com",
+      "pixel.quantserve.com"
+    ]
+  },
+  "serein": {
+    "control": true,
+    "absent": [
+      "adnxs.com",
+      "ad.doubleclick.net",
+      "static.doubleclick.net",
+      "ads.pubmatic.com",
+      "pagead2.googlesyndication.com",
+      "ads.yahoo.com",
+      "www.google-analytics.com",
+      "sb.scorecardresearch.com",
+      "pixel.quantserve.com",
+      "connect.facebook.net"
+    ],
+    "delivered": [],
+    "counts": [
+      6,
+      4,
+      0,
+      0
+    ]
+  }
+}

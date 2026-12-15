@@ -1,0 +1,87 @@
+{
+  "corpus": [
+    [
+      "README.md",
+      6367
+    ],
+    [
+      "phase4-report.md",
+      6898
+    ]
+  ],
+  "test": "TF-IDF top 5, 1 warmup + 50 iterations per fresh headless Gecko profile. Device-wide GPU snapshots.",
+  "rows": [
+    {
+      "start": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3634,
+        "util": "21"
+      },
+      "startRSSMiB": 734.2,
+      "elapsedMs": 345.79,
+      "endRSSMiB": 762.3,
+      "cpuSeconds": 0.375,
+      "medianMs": 6.331,
+      "p95Ms": 8.135,
+      "end": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3634,
+        "util": "21"
+      }
+    },
+    {
+      "start": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3593,
+        "util": "17"
+      },
+      "startRSSMiB": 722.6,
+      "elapsedMs": 655.54,
+      "endRSSMiB": 717.9,
+      "cpuSeconds": 0.7031,
+      "medianMs": 10.937,
+      "p95Ms": 22.142,
+      "end": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3593,
+        "util": "17"
+      }
+    },
+    {
+      "start": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3614,
+        "util": "15"
+      },
+      "startRSSMiB": 719.9,
+      "elapsedMs": 506.47,
+      "endRSSMiB": 715.8,
+      "cpuSeconds": 0.5781,
+      "medianMs": 8.364,
+      "p95Ms": 22.568,
+      "end": {
+        "ram": 32175,
+        "cores": 12,
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "total": 4096,
+        "free": 3614,
+        "util": "12"
+      }
+    }
+  ]
+}

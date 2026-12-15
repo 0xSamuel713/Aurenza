@@ -1,0 +1,18 @@
+{
+  "handshakeObservedMs": 1142.53,
+  "rssStartMiB": 754.8,
+  "batchMs": 71.63,
+  "rssEndMiB": 756.4,
+  "cpuSeconds": 0.0625,
+  "medianMs": 2.065,
+  "p95Ms": 2.631,
+  "match": {
+    "hits": 50000,
+    "ms": 103.82240000000093
+  },
+  "wg": {
+    "tx": 16740,
+    "rx": 11100
+  },
+  "description": "Real local WireGuard + Firefox process tree including tunnel. One warm-up and 30 serial HTTP requests. UI polling included in handshake time. 1000 suffix rules and 100000 lookups."
+}

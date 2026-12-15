@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://serein; style-src chrome://serein; img-src chrome://serein; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurenza · 钱包</title><link rel="icon" href="wallet.svg"><link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="wallet.css"><script defer src="wallet.js"></script></head>
+<body><main hidden id="app">
+<header><div id="brand"><img src="mark.svg" width="35" alt="">Aurenza <small>Wallet</small></div>
+<div class="line"><span id="state"></span><button id="lock">锁定</button></div></header>
+<div id="banner"><span>仅限测试 · 请勿使用真实资金或已有资产的密钥。链上交易公开可查，隐私浏览不能使交易匿名。</span></div>
+<div id="notice" role="status"></div>
+<div id="locked" class="box">
+<img src="wallet.svg" width="52" alt=""><h1 id="title">本机钱包</h1>
+<p>钱包独立加密，不加入浏览器同步。密码或恢复短语丢失后，没有账号找回服务。</p>
+<input type="password" id="pass" placeholder="钱包密码 · 至少 12 个字符" autocomplete="new-password" maxlength="256">
+<input type="password" id="repeat" placeholder="确认密码" autocomplete="new-password" maxlength="256">
+<button id="enter" class="primary">解锁</button><button id="restore">从加密备份恢复</button>
+</div>
+<div id="open" hidden>
+<div id="strip"><div><small>当前账户</small><select id="account"></select></div><div><small>网络 · 按需连接</small><select id="network"></select></div></div>
+<nav id="sections"></nav>
+<section id="portfolio" data-name="资产与收款">
+<div class="box grid4"><div><small>收款地址 · 发送前核对网络</small><h2 id="accountName"></h2>
+<select id="family"></select><code id="address"></code><button id="copy">复制地址</button></div><canvas id="qr"></canvas></div>
+<article class="box"><div class="line wrap"><h2>资产组合</h2><button id="balance" class="primary">查询余额</button></div>
+<p>仅主动查询时将地址发送到选定节点。测试版不推算资产价格。</p><output id="assets"></output>
+<div class="line wrap"><input id="token" placeholder="自定义 ERC-20 / BEP-20 合约地址"><button id="addToken">验证并添加</button></div>
+<div id="tokens"></div></article>
+<article class="box"><h2>原生资产行情</h2><p>手动连接 CoinGecko，服务商可见 IP 和所选币种，不发送钱包地址。以来源更新时间为准。</p>
+<select id="currency"><option>USD</option><option>MYR</option><option>CNY</option><option>JPY</option><option>EUR</option></select>
+<button id="price">向 CoinGecko 查询行情</button><output id="rates"></output></article></section>
+<section id="send" data-name="交易" hidden>
+<article class="box"><h2>发送与授权 · 本机链 31337</h2>
+<p>仅在本机回环节点开放签名。合约可伪造返回值，模拟成功不能保证安全。</p>
+<select id="kind"><option>发送 ETH</option><option>发送 ERC-20</option><option>修改 ERC-20 授权额度</option><option>NFT 操作者授权</option><option>发送 ERC-721</option></select>
+<input id="dest" placeholder="收款人或授权对象 · 0x…">
+<input id="contract" placeholder="代币 / NFT 合约地址" hidden>
+<div class="line wrap"><input id="amount" placeholder="ETH 数量"><input id="fee" placeholder="最高单价 Gwei · 默认自动估算"></div>
+<button id="preview" class="primary">模拟并预览</button>
+<div id="review" hidden><output id="details"></output>
+<input type="password" id="authorize" autocomplete="new-password" placeholder="输入密码后核对交易">
+<button id="submit" class="primary">确认签名并广播</button><button id="cancel">取消</button></div></article></section>
+<section id="approvals" data-name="合约与 NFT" hidden><article class="box">
+<h2>链上授权</h2><p>断开网站不会取消链上授权。撤销需发送交易并支付 Gas。</p>
+<input id="assetContract" placeholder="资产合约地址"><input id="spender" placeholder="授权对象">
+<select id="standard"><option>ERC-20</option><option>NFT Operator</option></select>
+<button id="allowance">查询授权</button><button id="revoke">预填撤销交易</button><output id="limit"></output>
+<h2>NFT 持有验证</h2><p>使用上方资产合约。不加载外部图片、脚本或元数据。</p>
+<select id="nftType"><option>ERC-721 所有者</option><option>ERC-1155 当前余额</option></select>
+<input id="tokenId" placeholder="Token ID"><button id="owner">查询链上记录</button><output id="ownership"></output></article></section>
+<section id="quotes" data-name="兑换报价" hidden><article class="box">
+<h2>Uniswap V2 兼容路由 · 只读</h2><p>比较直接路径，报价由输入的合约提供。没有发起兑换或额外收费。</p>
+<input id="router" placeholder="路由合约地址"><input id="altRouter" placeholder="第二个路由合约 · 可选">
+<input id="inputToken" placeholder="支付代币合约"><input id="outputToken" placeholder="接收代币合约">
+<div class="line wrap"><input id="qty" placeholder="支付数量"><input id="bps" type="number" min="0" max="500" value="50" aria-label="滑点基点">基点滑点</div>
+<button id="compare">查询报价</button><output id="quotesOut"></output></article></section>
+<section id="logs" data-name="活动" hidden><article class="box"><h2>本机已签名交易</h2><p>签名记录不代表上链，按哈希查询节点确认状态。</p><div id="history"></div>
+<div id="historyTools" hidden><p>清除仅影响此钱包库的本机签名历史，旧备份和链上数据不变。相似地址风险提示将失去这些历史样本。</p>
+<input id="historyPassword" type="password" placeholder="重新输入钱包密码" autocomplete="new-password">
+<button id="clearActivity">清除本机签名历史</button></div></article></section>
+<section id="dapps" data-name="已连接网站" hidden><article class="box"><h2>只读连接</h2><p>仅限当前账户和本次解锁会话。网页不能签名或发送交易。</p><button id="disconnectAll" hidden>断开所有网站</button><div id="sites"></div></article></section>
+<section id="networks" data-name="网络" hidden><article class="box">
+<h2>添加或替换 RPC</h2><p>仅限 HTTPS 或回环 HTTP。主网仅供查询。同链 ID 将替换已保存节点。备用节点可能收到相同的查询。</p>
+<select id="chain"></select><input id="rpc" placeholder="RPC URL"><input id="fallback" placeholder="备用 RPC · 可选">
+<button id="saveNetwork" class="primary">验证并保存</button><button id="removeNetwork">移除选中网络</button><output id="connection"></output></article></section>
+<section id="manage" data-name="钱包管理" hidden>
+<article class="box"><h2>添加钱包</h2>
+<p>支持英文 BIP39 无附加口令及 EVM 私钥。创建后请前往安全页验证离线备份。</p>
+<input id="label" placeholder="钱包名称" maxlength="40"><select id="source"><option value="new">创建 24 词 HD 钱包</option><option value="hd">从助记词恢复</option><option value="key">导入 EVM 私钥</option><option value="watch">只读 EVM 地址</option></select>
+<input id="secret" type="password" hidden autocomplete="new-password" placeholder="输入选择的导入内容">
+<button id="add" class="primary">添加钱包</button></article>
+<article class="box"><h2>当前钱包</h2><input id="renameTo" placeholder="新名称" maxlength="40">
+<button id="rename">重命名</button><button id="derive">派生下一个账户</button></article></section>
+<section id="ipfs" data-name="IPFS" hidden><article class="box"><h2>校验 IPFS 文本</h2>
+<p>仅接受 CIDv1 原始块，SHA-256、UTF-8，最大 256 KiB。仅在点击后连接所选网关，网关会看到 CID 和 IP。不会执行脚本或加载外部资源。</p>
+<input id="gateway" placeholder="网关根地址 · HTTPS 或 http://127.0.0.1:8080"><input id="cid" placeholder="bafkrei…">
+<button id="retrieve">读取并验证</button><output id="ipfsOut"></output></article></section>
+<section id="security" data-name="安全与备份" hidden>
+<article class="box"><h2>自动锁定</h2><p>修改时立即锁定。关闭钱包页也会锁定全部钱包。</p><select id="idle"><option value="1">1 分钟</option><option value="5">5 分钟</option><option value="15">15 分钟</option></select>
+<h2>离线备份</h2><p>备份包含所有钱包，使用当前密码加密。只在未创建钱包库的资料中恢复，不覆盖已有文件。</p>
+<button id="backup">保存加密文件</button><input type="password" id="identity" placeholder="重新输入钱包密码" autocomplete="new-password">
+<button id="verify">验证备份</button><button id="phrase">查看助记词</button><button id="key">查看 EVM 私钥</button>
+<output id="revealed" hidden></output><button id="conceal" hidden>立即隐藏</button></article>
+<article class="box" id="removeGroup" hidden><h2>移除当前钱包</h2>
+<p>在上方重新输入密码。将移除此钱包及其全部派生账户，随后锁定钱包库并断开网站授权。其他钱包、网络、本机交易记录、链上记录和已有备份均保留。</p>
+<button id="removeWallet">移除当前钱包及其账户</button></article>
+<article class="box"><h2>永久删除本机钱包库</h2><p>需在上方输入密码，确认删除所有钱包、网络与本机记录。无法撤回链上交易，无法删除其他备份。</p>
+<button id="erase">删除钱包库</button></article></section>
+</div></main></body></html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://serein; style-src chrome://serein; img-src chrome://serein; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurenza · 新标签页</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="home.css">
+<script defer src="home.js"></script><script defer src="wallpaper.js"></script><script defer src="shields.js"></script><script defer src="center.js"></script><script defer src="exchange.js"></script></head>
+<body><main>
+<header><button data-tab="home" id="brand"><img width="36" src="mark.svg" alt="">Aurenza</button>
+<nav><button data-tab="home" aria-current="page">首页</button><button data-tab="data">数据中心</button><button data-tab="shield">Shields 设置</button><button data-tab="audit">网络监控</button><button data-open="chrome://serein/content/net.html">网络防护</button><button data-open="chrome://serein/content/ai.html">AI 助手</button></nav>
+<select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></header>
+<div id="error" role="alert" hidden></div>
+<section id="home">
+<div id="hero">
+<canvas id="cover" aria-hidden="true" hidden></canvas>
+<div class="line"><span class="chip"><i></i><span id="status">正在检查防护</span></span><span id="date"></span><span id="coverActions" hidden><button id="chooseCover" title="本地 PNG 或 JPEG，最多 4 MiB 和 1600 万像素">更换背景</button><button id="removeCover" hidden>恢复默认</button></span></div>
+<h1 id="privateTitle" hidden>隐私浏览</h1>
+<h1>已拦截 <span id="total">—</span> 次请求</h1>
+<div class="metrics"><div>广告<span id="ads">—</span></div><div>追踪器<span id="trackers">—</span></div><div>拦截脚本<span id="scriptTotal">—</span></div><div>规则与策略<span id="otherTotal">—</span></div></div>
+</div>
+<form id="search" class="line box">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<input id="query" placeholder="搜索网页或输入网址" aria-label="搜索网页或输入网址" required autocomplete="off">
+<select id="engine" aria-label="搜索引擎"><option>DuckDuckGo</option><option>Brave Search</option><option>Google</option><option>Bing</option><option>SearXNG</option></select>
+<button class="primary" aria-label="前往"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button type="button" id="archive" title="查询此网址的 Wayback Machine 存档">查存档</button></form>
+<div id="quick" hidden>
+<div class="line wrap"><div id="quickLinks" class="line wrap"></div><button id="manageQuick" aria-expanded="false" aria-controls="quickEditor">＋ 快捷网站</button></div>
+<div id="quickEditor" class="box" hidden><h2>我的快捷网站</h2>
+<p>最多保存 12 个。完整网址只保存在本机资料和离线备份中。请勿保存含敏感参数的网址。</p>
+<form id="quickForm" class="line wrap"><input id="quickLabel" maxlength="32" placeholder="名称" aria-label="快捷网站名称" autocomplete="off" required>
+<input id="quickURL" type="url" maxlength="1200" placeholder="https://example.org/" aria-label="快捷网站地址" autocomplete="off" required>
+<button class="primary">保存</button><button id="quickCancel" type="button" hidden>取消修改</button></form><div id="quickRows"></div></div></div>
+<div class="grid"><article class="box">
+<div class="line"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><h2>隐私防护</h2></div>
+<div id="levels" class="line"><button data-level="1">标准</button><button data-level="2">增强</button><button data-level="3">最高</button></div>
+<p id="description"></p>
+<button class="link" data-tab="shield">管理网站例外与规则　→</button></article>
+<article class="box"><div class="line"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><h2>数据自主权中心</h2></div>
+<p>查看本机保存的网站数据、权限和个人资料目录，导出书签或删除指定网站的数据。</p>
+<div class="line badges"><span>本地存储</span><span id="telemetry"></span></div>
+<button class="link" data-tab="data">查看我的数据　→</button></article></div>
+<article class="box" id="dashboard">
+<div class="line wrap"><h2>隐私仪表板</h2><select class="end" id="range" aria-label="统计周期"><option value="1">今天</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="0">累计</option></select></div>
+<div class="summary" id="period"></div><p id="estimate"></p>
+<p id="realProtection"></p><div class="line wrap"><span id="localSummary"></span><button data-page="data">查看本机占用</button><label><input id="saveStats" type="checkbox">记录统计</label></div>
+<details><summary>各网站累计统计</summary><div id="totals" class="scroll"></div></details></article>
+</section>
+<section id="shield" hidden><div class="line wrap"><h1>Shields &amp; AdBlock</h1><button id="defaults" class="end">恢复默认设置</button></div>
+<article class="box"><div class="line wrap"><h2>全局广告防护</h2><select id="mode" class="end" aria-label="全局广告策略"><option value="1">标准 · Standard</option><option value="2">强力 · Aggressive</option><option value="3">自定义 · Custom</option></select></div>
+<p id="modeInfo"></p><div id="customOptions" class="choices"></div><p>这里控制广告过滤。首页的隐私等级仍管理 Cookie、指纹、WebRTC 和最高等级的脚本限制。元素规则自动生效。已加载的网络内容请刷新后重试。</p><button data-tab="audit">查看已拦截请求</button></article>
+<article class="box"><div class="line wrap"><h2>过滤列表</h2><label class="end"><input type="checkbox" id="auto"> 每日自动更新</label><button id="refreshLists">更新已启用列表</button></div>
+<p>启用额外列表或更新时，浏览器会向对应来源下载规则。更新失败时继续使用已验证的版本。</p>
+<div id="lists"></div><div id="listStatus" role="status"></div>
+<div class="line wrap"><button id="loadList">载入自定义列表</button><button id="region">按界面语言配置中文列表</button></div></article>
+<article class="box"><h2>网站例外</h2><p>按当前网页的完整主机名设置，仅改变 Aurenza 请求过滤。Cookie、WebRTC 和 Gecko 内置保护仍按全局设置执行。</p>
+<form class="line" id="siteForm"><input id="site" placeholder="example.org" required aria-label="主机名"><select id="siteLevel" aria-label="拦截等级"><option value="0">暂停过滤</option><option value="1">标准</option><option value="2">增强</option><option value="3">最高</option></select><button class="primary">添加或更新</button></form>
+<div id="sites"></div><div id="profiles"></div></article>
+<article class="box"><h2>自定义过滤规则</h2><p id="subscription"></p>
+<textarea spellcheck="false" id="rules" rows="6" maxlength="32000" aria-label="自定义规则" placeholder="||ads.example.org^&#10;@@||safe.ads.example.org^&#10;||metrics.example.org^$third-party"></textarea>
+<p>每行一条，匹配域名及其子域名。@@ 表示允许，$third-party 限第三方。自定义拦截也适用于直接访问。</p>
+<p>支持中文注释和域名。隐藏元素可用 example.org##.广告 或 example.org###adbox。仅匹配该主机的顶层页面，刷新后生效。</p>
+<div class="line wrap"><button id="save" class="primary">验证并保存</button><button id="importRules">合并导入</button><button id="exportRules">导出规则</button><button id="reset">清空统计和审计</button></div><p>支持路径和资源类型，例如 ||ads.example.org/promo/$script,third-party。按行去重，最多 32000 个 UTF-8 字节。规则无效时不覆盖已有设置。</p>
+<h2>已隐藏的元素</h2><div id="elementRules" class="scroll"></div></article>
+<div id="statsSlot"></div>
+<article class="box"><h2>自建 SearXNG</h2><p>填写搜索端点，支持 HTTPS 或本机 HTTP。搜索词会随请求发送至该服务。</p><form class="line" id="endpointForm"><input id="endpoint" placeholder="https://search.example.org/search" aria-label="SearXNG 地址"><button class="primary">保存地址</button></form></article>
+</section>
+<div id="centerNav" hidden></div>
+<section id="data" hidden><h1>数据自主权</h1>
+<article class="box"><div class="line wrap"><h2>本机储存</h2><button id="scan" class="end">刷新占用</button></div>
+<div class="summary" id="diskFacts"></div><p id="diskNote"></p><div id="inventory"></div>
+<p>显示当前资料内的文件大小。共用数据库只计一次，已占空间可能包含空闲页。加密导出不会加密正在使用的资料。</p>
+<div class="line wrap"><button data-page="backup" class="primary">导入与导出</button><button data-page="audit">查看外部连接</button><button data-page="cleanup">清理数据</button></div></article><article class="box"><h2>个人资料目录</h2><p id="path"></p>
+<p>历史和书签保存在 places.sqlite，Cookie 在 cookies.sqlite，网站存储在 storage，偏好在 prefs.js，登录信息在 logins.json 与 key4.db。</p>
+<div class="line wrap"><button id="folder">打开目录</button><button id="viewHistory">查看浏览历史</button><button id="viewBookmarks">查看书签</button><button data-open="about:downloads">查看下载</button><button id="export">导出书签</button><button id="import">合并导入书签</button><button data-open="about:logins">密码管理</button><button data-open="about:preferences#privacy">隐私与历史设置</button></div></article>
+<article class="box"><div class="line"><h2>网站存储</h2><button class="end" id="refresh">刷新</button></div><p id="usage"></p><div id="storage" class="scroll"></div></article>
+
+<article class="box"><h2>网站权限</h2><p>下方列出相机、麦克风、位置和通知。可在权限管理页查看其他项目。</p><button data-page="access">管理权限</button><div id="permissions" class="scroll"></div></article></section>
+<section id="privacy" hidden><h1>隐私与安全</h1>
+<article class="box"><h2>AI 助手</h2><p>默认关闭。网页内容、附件和知识库由你逐项选择。仅本地模式禁止直连云端 AI。</p><button data-open="chrome://serein/content/ai.html#settings">AI 模型管理与隐私</button></article>
+<article class="box"><h2>Web3 · 本地测试版</h2>
+<p>默认关闭。停用后锁定钱包并中止查询，保留加密数据。网站接入仅开放本地链只读地址授权，修改后请刷新网页。</p>
+<div class="line wrap"><label><input id="web3enabled" type="checkbox">启用 Web3</label>
+<label><input id="web3wallet" type="checkbox">启用原生钱包</label>
+<label><input id="web3provider" type="checkbox">注入只读 EVM Provider</label>
+<button id="openWallet" class="primary">管理钱包</button></div></article>
+<article class="box"><div class="line wrap"><h2>全局保护</h2><select id="privacyLevel" class="end"><option value="1">标准</option><option value="2">增强</option><option value="3">最高</option><option value="4">自定义</option></select></div>
+<div id="privacyOptions" class="choices"></div><p id="privacyDesc"></p>
+<label id="rtcKeep"><input type="checkbox" id="keepRTC">最高等级下保留 WebRTC</label>
+<div class="line wrap"><button class="primary" id="applyPrivacy">应用保护</button><button data-tab="shield">网站例外</button></div>
+<p>采用 Gecko 的原生指纹和分区保护。最高等级可能影响视频会议、3D 内容与登录。站点例外仅改变请求和元素过滤。</p></article>
+<article class="box"><h2>加密 DNS</h2><p>严格模式将解析交给指定提供商，服务中断可能使网址无法访问。系统解析、启动解析及本地名称有例外。</p>
+<div class="line wrap"><select id="dnsMode"><option value="5">系统解析</option><option value="3">严格 DoH</option></select><input type="url" id="dnsURL" placeholder="HTTPS 解析端点"><button id="applyDNS">保存 DNS</button></div></article>
+<article class="box"><h2>独立隐私会话</h2><p>每次创建独立的临时资料。正常退出后移除，崩溃或文件占用可能留下文件。隐私浏览不能隐藏 IP。下载文件和主动保存的数据可能保留，资料内的新书签随会话删除。</p>
+<button id="isolated">打开新的独立会话</button></article>
+<article class="box"><h2>浏览器网络透明度</h2><div id="transparency"></div><p>保留证书验证、安全浏览和安全规则更新。此开发构建没有签名的整包自动更新。开关不能证明从未联网。</p><button data-page="audit">查看后台请求</button></article></section>
+<section id="encryption" hidden><h1>数据加密</h1>
+<article class="box"><h2>密码库</h2><p id="primaryState"></p>
+<div class="line wrap"><button data-open="about:preferences#privacy">设置主密码</button><button data-open="about:logins">密码管理</button><button id="lockNow">立即锁定密码库</button></div>
+<div class="line wrap">主密码空闲锁定<select id="lockDelay"><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="0">关闭</option></select></div>
+<p>空闲锁定依赖已设置的主密码。系统身份验证方式由 Windows 决定。明文 CSV 会暴露全部密码，请勿存放在共享目录。</p><button id="passwordCSV">验证身份并导出密码 CSV</button></article>
+<article class="box"><h2>本地密文与恢复</h2><p>加密快照为每个文件生成新密钥，使用 Windows 系统密钥库保护。只适合同一 Windows 用户环境。跨设备恢复请使用独立 age 私钥和完整备份。</p><button data-page="backup">加密导出或备份</button></article></section>
+<section id="devices" hidden><h1>可信设备</h1>
+<article class="box"><h2>本机身份</h2><p>配对码是公开密钥。双方须通过可信渠道逐字核对并相互授权。重建设备身份会丢弃旧私钥、清空本机信任并停止同步。</p>
+<div class="line wrap"><canvas id="pairQR" hidden></canvas><code id="myID"></code></div>
+<div class="line wrap"><button id="identity">创建设备身份</button><button id="copyID">复制配对码</button><button id="saveQR">保存二维码</button></div></article>
+<article class="box"><h2>配对与撤销</h2><p>撤销仅阻止后续交换，无法删除对方已经收到的副本。</p>
+<div class="line wrap"><input id="peerName" maxlength="48" placeholder="设备名称"><input id="peerKey" placeholder="对方的配对码"><button id="loadQR">读取二维码图片</button><button class="primary" id="trust">核对并信任</button></div>
+<div id="peerList"></div><button data-page="sync">进入安全同步</button></article></section>
+<section id="sync" hidden><h1>安全同步</h1>
+<article class="box"><h2>手动加密交换</h2><p>默认仅本机。每次发送或接收均需主动操作。服务器可见公钥、文件大小及访问时间。不会同步隐私窗口、密码或扩展设置。</p>
+<div class="line wrap"><select id="syncMode"><option value="0">仅本机</option><option value="1">设备直连 / 加密文件</option><option value="2">自建存储 · PUT / GET</option></select><button id="syncApply" class="primary">保存模式</button><button data-page="devices">可信设备</button></div>
+<input id="syncURL" placeholder="HTTPS 目录或 http://127.0.0.1:8765/"><p id="syncState"></p></article>
+<article class="box" id="exchange"><div class="line wrap"><h2>设备与范围</h2><select id="targetPeer"></select></div><div class="choices" id="sendTypes"></div>
+<p>接收时将列出对方发送的数据类型并再次确认。书签和历史合并，收到的标签页存入书签文件夹。设置、Shields 策略和自定义规则会覆盖本机对应项。</p>
+<div class="line wrap"><button id="push" class="primary"></button><button id="pull"></button></div>
+<div id="direct"><h2>局域网直连</h2><p>双方依次复制邀请与应答。连接信息可能包含本地地址，只交给已核对的设备。无需信令服务器。一条连接传送一份加密快照。</p>
+<textarea id="signalIn" rows="2" placeholder="粘贴对方发来的邀请或应答"></textarea>
+<div class="line wrap"><button id="offer">生成邀请</button><button id="answer">接受邀请并生成应答</button><button id="finish">应用应答</button></div>
+<textarea id="signalOut" rows="2" readonly placeholder="将本机连接信息复制给对方"></textarea><p id="linkState"></p><div class="line wrap"><button id="directSend" class="primary" hidden>直连发送</button><button id="disconnect" hidden>断开</button></div></div></article></section>
+<section id="access" hidden><h1>网站权限</h1>
+<article class="box"><h2>按来源管理</h2>
+<div class="line wrap"><input id="origin" placeholder="https://example.org"><select id="permissionType"></select><select id="permissionAction"><option value="reset">恢复默认询问或站点策略</option><option value="block">始终阻止</option><option value="allow">始终允许</option><option value="temporary">当前网页临时允许 · 5 分钟</option></select><button class="primary" id="applyPermission">应用</button></div>
+<p>临时权限仅适用于已打开普通标签的相机、麦克风和定位，标签关闭或超时后失效。单次授权请使用原生请求提示。Cookie 和弹窗的默认策略可能直接允许或阻止。</p>
+<div id="grants" class="scroll"></div>
+<p>阻止页面 JavaScript 会为指定来源新加载的 HTTP(S) 文档追加脚本限制，包括同源框架。匹配协议、域名与端口。跨来源框架需另外设置。请刷新以应用。服务工作线程生成的文档可能不受此规则影响。</p>
+<p>本版本没有独立的网页级剪贴板、自动下载、WebRTC、Web Bluetooth、Web USB、本地存储和后台活动授权入口。持久存储权限仅管理持久性请求。</p></article></section>
+<section id="backup" hidden><h1>备份与恢复</h1>
+<article class="box"><h2>选择可迁移数据</h2><div class="choices" id="exportTypes"></div>
+<p>迁移仅包括普通 HTTP(S) 书签、常规访问、普通标签、主题和首页搜索选项、广告模式与自定义规则。JSON 与 CSV 为明文，网址可能包含敏感参数。CSV 仅用于查看。导入 JSON 会合并历史与书签、替换对应设置。</p>
+<div class="line wrap"><button id="seal" class="primary">加密到本机</button><button id="plain">导出 JSON</button><button id="csv">导出 CSV</button><button id="merge">导入 JSON 或本机密文</button><button data-page="encryption">密码导出</button></div></article>
+<article class="box"><h2>完整资料 · age</h2><p>先启动工具，再关闭要备份的浏览器。单独保管恢复私钥，切勿放在资料目录内。仅还原自己创建的可信备份至新资料。版本不匹配时请使用原版本恢复。新版流式备份上限 8 GiB，兼容旧版 3:162 备份。不含外部下载、部分缓存、钱包、AI 资料、网络配置、同步密钥及配对记录，恢复后请重新创建身份。</p><div class="line wrap"><button id="backupTool">启动加密备份与恢复工具</button><button id="tools">打开工具目录</button></div></article></section>
+<section id="cleanup" hidden><h1>数据清理</h1>
+<article class="box"><div class="line wrap"><h2>选择时间与类型</h2><select id="rangeDelete" class="end"><option value="15">最近 15 分钟</option><option value="60">最近 1 小时</option><option value="1440">最近 24 小时</option><option value="10080">最近 7 天</option><option value="43200">最近 30 天</option><option value="0">所有时间</option></select></div>
+<div class="choices" id="deleteTypes"></div><p>不会删除下载文件。缓存、所有网站存储和网站设置仅支持所有时间。当前打开的网页可能重新写入。无法保证清除 SSD、系统快照或外部备份里的副本。</p>
+<div class="line wrap"><button id="deleteNow">确认清理所选数据</button><button data-page="data">按网站清理</button></div></article>
+<article class="box"><h2>自动清理</h2><div class="line wrap">自动移除较旧的历史<select id="expire"><option value="0">关闭</option><option value="1">1 天</option><option value="7">7 天</option><option value="30">30 天</option><option value="90">90 天</option></select></div>
+<p>退出时清除以下类型，未选择则关闭退出清理。</p><div class="choices" id="exitTypes"></div><button id="applyExit">保存自动清理设置</button></article></section>
+<section id="audit" hidden><h1>网络监控</h1><article class="box">
+<div class="line wrap"><select id="eventOrigin"><option value="">全部来源</option><option value="page">网页</option><option value="third">第三方</option><option value="background">浏览器后台</option><option value="block">已拦截</option><option value="tracker">追踪</option><option value="allowed">已放行</option></select><input id="eventHost" placeholder="按页面或请求域名筛选"><select id="retain"><option value="1">1 分钟</option><option value="15">15 分钟</option><option value="60">1 小时</option></select></div>
+<div class="line wrap"><button id="toggle" class="primary">开启审计</button><button id="clear">清空</button><button data-page="privacy">浏览器网络透明度</button></div>
+<p>仅内存保留最近 150 条 HTTP(S) 事件，关闭即清空。跳过隐私网页，不读取正文、请求头或查询参数。系统主体的无页面通道归为后台。HTTPS 仅表示协议。放行不代表已发送个人数据。</p>
+<div id="events" class="scroll"></div></article></section>
+<footer><span>Aurenza 0.6.3 · 本地开发版</span><button data-open="about:license">开源许可</button><button data-open="about:preferences">浏览器设置</button></footer>
+<div role="status" id="toast" hidden></div>
+</main></body></html>

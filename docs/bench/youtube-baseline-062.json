@@ -1,0 +1,32 @@
+[
+  {
+    "ads": 0,
+    "normal": 20,
+    "next": 1,
+    "mode": "off",
+    "page": "search",
+    "players": 0,
+    "cards": 0,
+    "errors": 0
+  },
+  {
+    "ads": 5,
+    "normal": 20,
+    "next": 1,
+    "mode": "standard",
+    "page": "search",
+    "players": 0,
+    "cards": 0,
+    "errors": 0
+  },
+  {
+    "ads": 5,
+    "normal": 20,
+    "next": 1,
+    "mode": "aggressive",
+    "page": "search",
+    "players": 0,
+    "cards": 0,
+    "errors": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "QCB3xDd8LRo",
+    "status": "OK",
+    "placements": 1,
+    "slots": 0,
+    "heartbeat": true,
+    "playerAds": 0,
+    "stream": true,
+    "captionTracks": 2,
+    "mode": 0,
+    "edited": 0
+  },
+  {
+    "id": "QCB3xDd8LRo",
+    "status": "OK",
+    "placements": 0,
+    "slots": 0,
+    "heartbeat": false,
+    "playerAds": 0,
+    "stream": true,
+    "captionTracks": 2,
+    "mode": 1,
+    "edited": 1
+  },
+  {
+    "id": "QCB3xDd8LRo",
+    "status": "OK",
+    "placements": 0,
+    "slots": 0,
+    "heartbeat": false,
+    "playerAds": 0,
+    "stream": true,
+    "captionTracks": 2,
+    "mode": 2,
+    "edited": 1
+  }
+]
