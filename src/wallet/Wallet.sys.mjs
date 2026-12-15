@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {api_wallet,api_rpc} from "resource:///modules/Rush.sys.mjs";
-import {setInterval,setTimeout,clearTimeout} from "resource://gre/modules/Timer.sys.mjs";
+import {clearInterval,setInterval,setTimeout,clearTimeout} from "resource://gre/modules/Timer.sys.mjs";
 import {PrivateBrowsingUtils as PB} from "resource://gre/modules/PrivateBrowsingUtils.sys.mjs";
 const prefs=Services.prefs,dir=()=>PathUtils.join(PathUtils.profileDir,"serein-wallet");
 const path=()=>PathUtils.join(dir(),"vault.json");
@@ -21,9 +21,9 @@ export const Wallet={
    prefs.addObserver("serein.web3.",this);
    Services.obs.addObserver(this,"quit-application-granted");
    Services.obs.addObserver(this,"sleep_notification");
-   setInterval(()=>this.checkIdle(),1000);
  },
  observe(){this.lock()},
+ stopIdle(){if(this.idleTimer!=null)clearInterval(this.idleTimer);this.idleTimer=null},
  checkIdle(){
    const min=prefs.getIntPref("serein.web3.idle",5);
    const ms=([1,5,15].includes(min)?min:5)*60000;
@@ -37,7 +37,7 @@ export const Wallet={
  },
  lock(){
    this.authorization=null;this.epoch++;this.session++;this.view=null;this.selected=null;this.grants.clear();this.invalidate();this.pending=null;
-   this.cancel?.();this.worker?.terminate();this.worker=null;
+   this.stopIdle();this.cancel?.();this.worker?.terminate();this.worker=null;
    for(const controller of this.controllers)controller.abort();
    this.notify();
  },
@@ -98,6 +98,7 @@ export const Wallet={
      if((data.op==="init"||data.op==="restore")&&await this.exists())throw Error("已存在钱包，禁止覆盖");
      if(epoch!==this.epoch)throw fail();
      const worker=this.worker??=new ChromeWorker("resource:///modules/WalletWorker.js");
+     this.idleTimer??=setInterval(()=>this.checkIdle(),1000);
      const result=await new Promise((resolve,reject)=>{
        const timer=setTimeout(()=>this.lock(),60000);
        const stop=()=>{clearTimeout(timer);this.cancel=null;worker.onmessage=worker.onerror=null};
@@ -128,7 +129,7 @@ export const Wallet={
        }else if(!this.selected&&this.view.wallets.length)this.select(this.view.wallets[0].id,0);
        else this.notify();
      }
-     if(!this.view){worker.terminate();this.worker=null}
+     if(!this.view){this.stopIdle();worker.terminate();this.worker=null}
      return result;
    }catch(e){
      if(!["verify","sign","reveal"].includes(data.op)||!this.view)this.lock();

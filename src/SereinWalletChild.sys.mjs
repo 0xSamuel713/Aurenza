@@ -2,6 +2,7 @@
 export class SereinWalletChild extends JSWindowActorChild {
  receiveMessage({name,data}){if(name==="Invalidate")this.clear?.(data)}
  async handleEvent(event){
+   if(!Services.prefs.getBoolPref("serein.web3.provider",false)||!Services.prefs.getBoolPref("serein.web3.wallet",false)||!Services.prefs.getBoolPref("serein.web3.enabled",false))return;
    if(!event.isTrusted||this.bound||!this.contentWindow?.isSecureContext||this.browsingContext.usePrivateBrowsing)return;
    try{
      if(!(await this.sendQuery("Request","ready")).value||this.bound)return;

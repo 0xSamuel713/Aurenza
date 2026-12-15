@@ -75,4 +75,4 @@ if __name__=='__main__':
         inspect(d,1,"no-stats")
     with run(extra_prefs=prefs,private=True) as d:
         inspect(d,1,"private")
-    (ROOT/'docs/bench/watch-fix-063.json').write_text(json.dumps(rows,indent=2))
+    (ROOT/'docs/bench/watch-fix-070.json').write_text(json.dumps(rows,indent=2))

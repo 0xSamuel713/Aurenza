@@ -11,6 +11,13 @@
 <select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></header>
 <div id="error" role="alert" hidden></div>
 <section id="home">
+<details id="introSetup" class="box" hidden><summary>欢迎使用 Aurenza · 快速设置</summary>
+<p>无需注册。你可以跳过全部设置，稍后从浏览器设置中修改。主题和首页搜索引擎可直接在本页选择。</p>
+<div class="line wrap"><button data-open="about:preferences#general-migrate">导入浏览器资料</button>
+<button data-open="about:preferences#general">浏览器语言</button>
+<button data-open="about:preferences#search">地址栏搜索引擎</button><button data-tab="shield">广告保护</button><button data-tab="privacy">隐私与 Web3</button>
+<button data-open="chrome://serein/content/ai.html#settings">AI 助手</button><button data-open="chrome://serein/content/net.html">配置 VPN</button>
+<button id="defaultApps">系统默认应用</button><button class="primary" id="skipSetup">完成或跳过</button></div></details>
 <div id="hero">
 <canvas id="cover" aria-hidden="true" hidden></canvas>
 <div class="line"><span class="chip"><i></i><span id="status">正在检查防护</span></span><span id="date"></span><span id="coverActions" hidden><button id="chooseCover" title="本地 PNG 或 JPEG，最多 4 MiB 和 1600 万像素">更换背景</button><button id="removeCover" hidden>恢复默认</button></span></div>
@@ -77,6 +84,8 @@
 
 <article class="box"><h2>网站权限</h2><p>下方列出相机、麦克风、位置和通知。可在权限管理页查看其他项目。</p><button data-page="access">管理权限</button><div id="permissions" class="scroll"></div></article></section>
 <section id="privacy" hidden><h1>隐私与安全</h1>
+<article class="box"><h2>内存节省</h2><label>休眠闲置标签页 <select id="sleepMinutes"><option value="0">关闭</option><option value="30">30 分钟</option><option value="60">1 小时</option><option value="120">2 小时</option></select></label>
+<p>重新打开时会重新加载网页。跳过隐私窗口、固定标签、媒体、通话和有交互记录的页面。动态网页未保存的状态可能丢失。</p></article>
 <article class="box"><h2>AI 助手</h2><p>默认关闭。网页内容、附件和知识库由你逐项选择。仅本地模式禁止直连云端 AI。</p><button data-open="chrome://serein/content/ai.html#settings">AI 模型管理与隐私</button></article>
 <article class="box"><h2>Web3 · 本地测试版</h2>
 <p>默认关闭。停用后锁定钱包并中止查询，保留加密数据。网站接入仅开放本地链只读地址授权，修改后请刷新网页。</p>
@@ -141,6 +150,6 @@
 <div class="line wrap"><button id="toggle" class="primary">开启审计</button><button id="clear">清空</button><button data-page="privacy">浏览器网络透明度</button></div>
 <p>仅内存保留最近 150 条 HTTP(S) 事件，关闭即清空。跳过隐私网页，不读取正文、请求头或查询参数。系统主体的无页面通道归为后台。HTTPS 仅表示协议。放行不代表已发送个人数据。</p>
 <div id="events" class="scroll"></div></article></section>
-<footer><span>Aurenza 0.6.3 · 本地开发版</span><button data-open="about:license">开源许可</button><button data-open="about:preferences">浏览器设置</button></footer>
+<footer><button data-open="chrome://serein/content/help.html">帮助与反馈</button><span>Aurenza 0.7.0-rc.1 · 本地候选版</span><button data-open="about:license">开源许可</button><button data-open="about:preferences">浏览器设置</button></footer>
 <div role="status" id="toast" hidden></div>
 </main></body></html>

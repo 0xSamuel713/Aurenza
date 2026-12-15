@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://serein; style-src chrome://serein; img-src chrome://serein; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurenza</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="help.css"><script defer src="help.js"></script>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true"><defs>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.4 12.2A5.8 5.8 0 0 1 12 4.5a5.8 5.8 0 0 1 8.6 7.7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M4 6h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6q0-2 2-2l11-2v4M21 11h-5a2.5 2.5 0 0 0 0 5h5"/></symbol>
+  <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+</defs></svg>
+<main hidden>
+  <header>
+    <div id="brand"><img width="34" height="34" alt="" src="mark.svg">Aurenza</div>
+    <select class="language" aria-label="语言 / Language"><option value="zh">简体中文</option><option value="en">English</option></select>
+  </header>
+  <h1 data-text="help"></h1>
+  <section class="box" id="notice" hidden>
+    <p data-text="reminder"></p>
+    <div class="tools"><button id="see" class="primary" data-text="support"></button>
+    <button id="dismiss" data-text="later"></button><button id="never" data-text="never"></button></div>
+  </section>
+  <section class="box" id="links">
+    <button id="about"><svg aria-hidden="true"><use href="#info"/></svg><span><b data-text="aboutLabel"></b><small id="build"></small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+    <button id="guide"><svg aria-hidden="true"><use href="#book"/></svg><span><b data-text="guide"></b><small data-text="guideInfo"></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button id="troubleshoot"><svg aria-hidden="true"><use href="#info"/></svg><span><b data-text="trouble"></b><small data-text="troubleInfo"></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button id="support" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#heart"/></svg><span><b data-text="support"></b><small data-text="voluntary"></small></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+  </section>
+  <section class="box" id="options" hidden>
+    <label><span><b data-text="reminderLabel"></b><small data-text="reminderInfo"></small></span>
+    <input id="reminders" type="checkbox" role="switch"></label>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<dialog id="sponsor" aria-labelledby="intro" aria-describedby="optional">
+  <div class="top">
+    <div class="label"><svg aria-hidden="true"><use href="#heart"/></svg><b data-text="support"></b></div>
+    <select class="language" aria-label="语言 / Language"><option value="zh">简体中文</option><option value="en">English</option></select>
+    <button id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <h2 id="intro" data-text="title" tabindex="-1" autofocus></h2>
+  <p data-text="about"></p><p data-text="ask"></p><p id="optional" data-text="voluntary"></p>
+  <label id="suggestions" hidden><span data-text="suggest"></span> <select id="amount">
+     <option value="5">US$5</option><option value="10" selected>US$10</option><option value="25">US$25</option>
+     <option value="50">US$50</option><option value="" data-text="choose"></option>
+  </select></label>
+  <div id="providers" hidden></div>
+  <small id="platformNote" data-text="platform" hidden></small>
+  <section id="crypto" hidden>
+    <button id="openCrypto" aria-expanded="false" aria-controls="payment">
+      <svg aria-hidden="true"><use href="#wallet"/></svg><b data-text="crypto"></b><svg aria-hidden="true"><use href="#right"/></svg>
+    </button>
+    <div id="payment" hidden>
+      <label for="network" data-text="network"></label>
+      <select id="network" autocomplete="off"></select>
+      <div class="warning"><b data-text="check"></b><span data-text="risk"></span></div>
+      <div class="account">
+        <canvas id="qr" role="img" hidden></canvas>
+        <div><small id="addressLabel"></small><code id="address" dir="ltr"></code>
+        <div class="tools"><button id="copy"><svg aria-hidden="true"><use href="#copyIcon"/></svg><span data-text="copy"></span></button>
+        <span id="copied" role="status" aria-live="polite"></span></div></div>
+      </div>
+      <small data-text="qrInfo"></small>
+    </div>
+  </section>
+  <p id="empty" data-text="empty" hidden></p>
+  <p id="failure" role="alert" hidden></p>
+  <button id="later" data-text="later"></button>
+</dialog>
+</body></html>

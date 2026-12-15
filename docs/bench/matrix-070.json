@@ -1,0 +1,344 @@
+[
+  {
+    "browser": "serein",
+    "run": 1,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Aurenza/162.0.1",
+    "blankRSS": 739.8,
+    "navigationMs": 57,
+    "5": {
+      "rssMiB": 892.7,
+      "batchSeconds": 0.31,
+      "idleCpuSeconds": 0.2656
+    },
+    "10": {
+      "rssMiB": 839.7,
+      "batchSeconds": 0.27,
+      "idleCpuSeconds": 0.0
+    },
+    "20": {
+      "rssMiB": 845.2,
+      "batchSeconds": 0.38,
+      "idleCpuSeconds": 0.0
+    },
+    "50": {
+      "rssMiB": 917.7,
+      "batchSeconds": 0.89,
+      "idleCpuSeconds": 0.0
+    }
+  },
+  {
+    "browser": "firefox",
+    "run": 1,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "blankRSS": 977.0,
+    "navigationMs": 33,
+    "5": {
+      "rssMiB": 1167.2,
+      "batchSeconds": 0.27,
+      "idleCpuSeconds": 0.3281
+    },
+    "10": {
+      "rssMiB": 1030.7,
+      "batchSeconds": 0.3,
+      "idleCpuSeconds": 0.0312
+    },
+    "20": {
+      "rssMiB": 1032.0,
+      "batchSeconds": 0.39,
+      "idleCpuSeconds": 0.0625
+    },
+    "50": {
+      "rssMiB": 1081.7,
+      "batchSeconds": 0.91,
+      "idleCpuSeconds": 0.0312
+    }
+  },
+  {
+    "browser": "chrome",
+    "run": 1,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "blankRSS": 505.4,
+    "navigationMs": 18.6,
+    "5": {
+      "rssMiB": 719.0,
+      "batchSeconds": 0.22,
+      "idleCpuSeconds": 0.8281
+    },
+    "10": {
+      "rssMiB": 1071.7,
+      "batchSeconds": 0.25,
+      "idleCpuSeconds": 0.0
+    },
+    "20": {
+      "rssMiB": 1548.1,
+      "batchSeconds": 0.36,
+      "idleCpuSeconds": 0.0
+    },
+    "50": {
+      "rssMiB": 2979.3,
+      "batchSeconds": 0.83,
+      "idleCpuSeconds": 0.2812
+    }
+  },
+  {
+    "browser": "brave",
+    "run": 1,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "blankRSS": 358.0,
+    "navigationMs": 43.1,
+    "5": {
+      "rssMiB": 590.0,
+      "batchSeconds": 0.2,
+      "idleCpuSeconds": 0.875
+    },
+    "10": {
+      "rssMiB": 888.7,
+      "batchSeconds": 0.22,
+      "idleCpuSeconds": 0.125
+    },
+    "20": {
+      "rssMiB": 1374.5,
+      "batchSeconds": 0.33,
+      "idleCpuSeconds": 0.0312
+    },
+    "50": {
+      "rssMiB": 2887.6,
+      "batchSeconds": 0.92,
+      "idleCpuSeconds": 0.3438
+    }
+  },
+  {
+    "browser": "edge",
+    "run": 1,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "error": "process PID not found (pid=8684)"
+  },
+  {
+    "browser": "chrome",
+    "run": 2,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "blankRSS": 495.9,
+    "navigationMs": 17.2,
+    "5": {
+      "rssMiB": 704.3,
+      "batchSeconds": 0.22,
+      "idleCpuSeconds": 2.5
+    },
+    "10": {
+      "rssMiB": 1059.2,
+      "batchSeconds": 0.23,
+      "idleCpuSeconds": 0.0156
+    },
+    "20": {
+      "rssMiB": 1540.4,
+      "batchSeconds": 0.38,
+      "idleCpuSeconds": 0.0
+    },
+    "50": {
+      "rssMiB": 2964.9,
+      "batchSeconds": 0.91,
+      "idleCpuSeconds": 0.9219
+    }
+  },
+  {
+    "browser": "brave",
+    "run": 2,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "blankRSS": 358.0,
+    "navigationMs": 38.9,
+    "5": {
+      "rssMiB": 579.5,
+      "batchSeconds": 0.2,
+      "idleCpuSeconds": 0.8438
+    },
+    "10": {
+      "rssMiB": 870.7,
+      "batchSeconds": 0.23,
+      "idleCpuSeconds": 0.0
+    },
+    "20": {
+      "rssMiB": 1376.0,
+      "batchSeconds": 0.38,
+      "idleCpuSeconds": 0.0
+    },
+    "50": {
+      "rssMiB": 2876.5,
+      "batchSeconds": 1.09,
+      "idleCpuSeconds": 0.3125
+    }
+  },
+  {
+    "browser": "edge",
+    "run": 2,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "error": "process PID not found (pid=22456)"
+  },
+  {
+    "browser": "serein",
+    "run": 2,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Aurenza/162.0.1",
+    "blankRSS": 736.2,
+    "navigationMs": 62,
+    "5": {
+      "rssMiB": 885.5,
+      "batchSeconds": 0.31,
+      "idleCpuSeconds": 0.0781
+    },
+    "10": {
+      "rssMiB": 841.0,
+      "batchSeconds": 0.27,
+      "idleCpuSeconds": 0.0156
+    },
+    "20": {
+      "rssMiB": 848.6,
+      "batchSeconds": 0.41,
+      "idleCpuSeconds": 0.0312
+    },
+    "50": {
+      "rssMiB": 922.2,
+      "batchSeconds": 0.78,
+      "idleCpuSeconds": 0.0
+    }
+  },
+  {
+    "browser": "firefox",
+    "run": 2,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "blankRSS": 967.5,
+    "navigationMs": 48,
+    "5": {
+      "rssMiB": 1152.8,
+      "batchSeconds": 0.34,
+      "idleCpuSeconds": 0.6719
+    },
+    "10": {
+      "rssMiB": 1023.2,
+      "batchSeconds": 0.31,
+      "idleCpuSeconds": 0.0156
+    },
+    "20": {
+      "rssMiB": 1031.4,
+      "batchSeconds": 0.42,
+      "idleCpuSeconds": 0.3594
+    },
+    "50": {
+      "rssMiB": 1076.9,
+      "batchSeconds": 0.97,
+      "idleCpuSeconds": 0.0469
+    }
+  },
+  {
+    "browser": "edge",
+    "run": 3,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "error": "process PID not found (pid=6092)"
+  },
+  {
+    "browser": "serein",
+    "run": 3,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Aurenza/162.0.1",
+    "blankRSS": 740.3,
+    "navigationMs": 100,
+    "5": {
+      "rssMiB": 883.0,
+      "batchSeconds": 0.39,
+      "idleCpuSeconds": 0.0156
+    },
+    "10": {
+      "rssMiB": 838.9,
+      "batchSeconds": 0.28,
+      "idleCpuSeconds": 0.0312
+    },
+    "20": {
+      "rssMiB": 845.9,
+      "batchSeconds": 0.61,
+      "idleCpuSeconds": 0.0625
+    },
+    "50": {
+      "rssMiB": 899.6,
+      "batchSeconds": 1.17,
+      "idleCpuSeconds": 0.0469
+    }
+  },
+  {
+    "browser": "firefox",
+    "run": 3,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "blankRSS": 932.3,
+    "navigationMs": 37,
+    "5": {
+      "rssMiB": 1146.8,
+      "batchSeconds": 0.34,
+      "idleCpuSeconds": 0.7188
+    },
+    "10": {
+      "rssMiB": 1025.6,
+      "batchSeconds": 0.39,
+      "idleCpuSeconds": 0.0781
+    },
+    "20": {
+      "rssMiB": 1026.2,
+      "batchSeconds": 0.47,
+      "idleCpuSeconds": 0.0469
+    },
+    "50": {
+      "rssMiB": 1056.6,
+      "batchSeconds": 1.0,
+      "idleCpuSeconds": 0.0156
+    }
+  },
+  {
+    "browser": "chrome",
+    "run": 3,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "blankRSS": 494.1,
+    "navigationMs": 30.6,
+    "5": {
+      "rssMiB": 704.0,
+      "batchSeconds": 0.22,
+      "idleCpuSeconds": 1.2656
+    },
+    "10": {
+      "rssMiB": 1060.8,
+      "batchSeconds": 0.28,
+      "idleCpuSeconds": 0.0
+    },
+    "20": {
+      "rssMiB": 1528.8,
+      "batchSeconds": 0.36,
+      "idleCpuSeconds": 0.0
+    },
+    "50": {
+      "rssMiB": 2950.5,
+      "batchSeconds": 0.97,
+      "idleCpuSeconds": 0.0156
+    }
+  },
+  {
+    "browser": "brave",
+    "run": 3,
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "blankRSS": 353.9,
+    "navigationMs": 112.8,
+    "5": {
+      "rssMiB": 573.6,
+      "batchSeconds": 0.2,
+      "idleCpuSeconds": 0.4219
+    },
+    "10": {
+      "rssMiB": 836.8,
+      "batchSeconds": 0.22,
+      "idleCpuSeconds": 0.125
+    },
+    "20": {
+      "rssMiB": 1341.8,
+      "batchSeconds": 0.38,
+      "idleCpuSeconds": 0.0781
+    },
+    "50": {
+      "rssMiB": 2838.1,
+      "batchSeconds": 1.0,
+      "idleCpuSeconds": 0.3438
+    }
+  }
+]

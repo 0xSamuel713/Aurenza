@@ -98,7 +98,7 @@ export function install(win,s){
     const last=line(body);
     if(!pvt)action(last,"settings","高级设置",()=>open("shield"),true);
     if(site)action(last,"report","报告网站故障",()=>{
-      const note="Aurenza 0.6.3\n站点 "+site+"\nShields "+(settings.enabled?"ON":"OFF")+"\n模式 "+["","Standard","Aggressive","Custom"][settings.mode]+"\n问题描述 ";
+      const note="Aurenza 0.7.0-rc.1\n站点 "+site+"\nShields "+(settings.enabled?"ON":"OFF")+"\n模式 "+["","Standard","Aggressive","Custom"][settings.mode]+"\n问题描述 ";
       Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper).copyString(note);
       html("div",body,"本地报告已复制，请补充问题描述。未发送。")
     });

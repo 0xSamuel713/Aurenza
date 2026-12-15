@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using System.Reflection;
 [assembly:AssemblyTitle("Aurenza")]
 [assembly:AssemblyProduct("Aurenza")]
-[assembly:AssemblyVersion("0.6.3.0")]
+[assembly:AssemblyVersion("0.7.0.1")]
 static class Launcher {
     [STAThread]
     static int Main(string[] args) {
@@ -14,7 +14,19 @@ static class Launcher {
             string name="Default";
             bool tor=args.Length==1 && args[0]=="--tor";
             bool isolated=tor || (args.Length==1 && args[0]=="--private");
-            if(!isolated && args.Length!=0) {
+            bool safe=args.Length==1 && args[0]=="--safe-mode";
+            bool external=args.Length>0 && args[0]=="--open";
+            string url=null;
+            if(external){
+                Uri u;
+                if(args.Length!=2 || args[1].IndexOfAny(new[]{'"','\r','\n','\0'})>=0) return 2;
+                if(Uri.TryCreate(args[1],UriKind.Absolute,out u) && (u.Scheme=="https" || u.Scheme=="http") && u.UserInfo.Length==0)
+                    url=u.AbsoluteUri;
+                else if(System.Text.RegularExpressions.Regex.IsMatch(args[1],@"\A[A-Za-z]:\\.+\.(?:html?|pdf)\z",System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                        && File.Exists(args[1]))url=new Uri(Path.GetFullPath(args[1])).AbsoluteUri;
+                else return 2;
+            }
+            if(!safe && !external && !isolated && args.Length!=0) {
                 if(args.Length!=2 || args[0]!="--profile" ||
                    !System.Text.RegularExpressions.Regex.IsMatch(args[1],@"\A[A-Za-z0-9][A-Za-z0-9_-]{0,47}\z"))
                     throw new ArgumentException("Aurenza.exe --profile Name");
@@ -22,13 +34,14 @@ static class Launcher {
             }
             string runtime = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime");
             string ini = Path.Combine(runtime,"browser","application.ini");
-            string profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "SereinPhase3","Profiles",name);
+            string profile = Path.Combine(Storage.ProfileRoot,name);
             if(isolated)profile=Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(profile)),"Isolated",Guid.NewGuid().ToString("N"));
             if(!File.Exists(ini)) throw new FileNotFoundException(ini);
             Directory.CreateDirectory(profile);
             var start = new ProcessStartInfo(Path.Combine(runtime,"firefox.exe"),
-                "-app \"" + ini + "\" -no-remote -profile \"" + profile + "\"");
+                "-app \"" + ini + "\""+(isolated || name!="Default" || Storage.Portable ? " -no-remote" : "")+" -profile \"" + profile + "\"");
+            if(safe)start.Arguments+=" -safe-mode";
+            if(external)start.Arguments+=" -url \""+url+"\"";
             if(isolated){
                 File.WriteAllText(Path.Combine(profile,"user.js"),"user_pref(\"browser.privatebrowsing.autostart\",true);\nuser_pref(\"browser.cache.disk.enable\",false);\nuser_pref(\"serein.isolated\",true);\nuser_pref(\"serein.statistics\",false);\n");
                 if(tor)File.AppendAllText(Path.Combine(profile,"user.js"),

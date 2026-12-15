@@ -43,7 +43,7 @@ class Brave:
         self.cmd("Page.navigate",url=url)
 @contextlib.contextmanager
 def browser(name,proxy=0):
-    if name!='brave':
+    if name not in ('brave','chrome','edge'):
         prefs=dict(PREFS)
         if proxy:prefs.update({'network.proxy.type':1,'network.proxy.http':'127.0.0.1','network.proxy.http_port':proxy,'network.proxy.failover_direct':False,'dom.security.https_only_mode':False,'dom.security.https_first':False})
         with run(stock=name!='serein',extra_prefs=prefs) as d:
@@ -56,12 +56,15 @@ def browser(name,proxy=0):
                 print('Installed on disposable Firefox',addon,flush=True)
                 assert 'ublock' in str(addon).lower()
             d.go=lambda url:d.chrome('window.gBrowser.loadURI(Services.io.newURI(arguments[0]),{triggeringPrincipal:Services.scriptSecurityManager.createNullPrincipal({})});',url)
-            time.sleep(6)
+            time.sleep(1 if os.environ.get('AURENZA_LOCAL_MATRIX') else 6)
             yield d
         return
     with tempfile.TemporaryDirectory(dir=TMP,ignore_cleanup_errors=True) as prof:
         exe=Path(os.environ['ProgramFiles'])/'BraveSoftware/Brave-Browser/Application/brave.exe'
+        if name=="chrome":exe=Path(os.environ["ProgramFiles"])/"Google/Chrome/Application/chrome.exe"
+        if name=="edge":exe=Path(os.environ["ProgramFiles(x86)"])/"Microsoft/Edge/Application/msedge.exe"
         args=[exe,'--headless=new','--no-first-run','--no-default-browser-check','--user-data-dir='+prof,'--remote-debugging-port=0','--autoplay-policy=user-gesture-required','--window-size=1360,960','about:blank']
+        if name=='edge':args.append('--edge-skip-compat-layer-relaunch')
         if proxy:args.append('--proxy-server=http=127.0.0.1:'+str(proxy))
         proc=subprocess.Popen(args,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
@@ -74,9 +77,12 @@ def browser(name,proxy=0):
             sock=websocket.create_connection(next(t['webSocketDebuggerUrl'] for t in tabs if t['type']=='page'),suppress_origin=True,timeout=15)
             d=Brave(proc.pid,sock)
             print(d.cmd("Browser.getVersion")['product'],flush=True)
-            time.sleep(6)
-            yield d
-            d.cmd("Browser.close")
+            time.sleep(1 if os.environ.get('AURENZA_LOCAL_MATRIX') else 6)
+            try:yield d
+            finally:
+                try:d.cmd('Browser.close')
+                except Exception:pass
+                sock.close()
         finally:
             try: proc.wait(timeout=5)
             except subprocess.TimeoutExpired:proc.terminate()
