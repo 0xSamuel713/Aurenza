@@ -89,6 +89,11 @@ export class SereinElementsChild extends JSWindowActorChild {
   }
   didDestroy(){this.generation++;this.cancel?.();this.reset()}
   receiveMessage({name,data}){
+    if(name==="MaySleep"){
+      const doc=this.document;
+      return doc.hidden&&doc.readyState==="complete"&&!this.contentWindow.navigator.userActivation.hasBeenActive&&
+        !doc.querySelector("iframe,frame,audio,video,form,input,textarea,select,[contenteditable],embed,object");
+    }
     if(name==="Refresh")return this.refresh();
     if(name==="Revert"){this.preview?.();this.preview=null;return}
     if(name!=="Pick")return;

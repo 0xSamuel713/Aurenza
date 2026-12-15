@@ -244,7 +244,12 @@ fn api_net_state(running: bool, age: int, heartbeat: int) -> bool {
 fn api_net_log(enabled: bool, private_window: bool, seconds: int) -> bool {
     enabled && !private_window && seconds >= 0 && seconds < 900
 }
+// Gecko supplies a conservative veto for media, private and interactive tabs.
+fn api_sleep(minutes: int, threshold: int, protected_tab: bool) -> bool {
+    !protected_tab && (threshold == 30 || threshold == 60 || threshold == 120) && minutes >= threshold
+}
 fn main() {
+    api_sleep(60, 30, false);
     api_firewall(1,false,false,false,false,false);
     api_net_path(1,true,false,false,false,true,false);
     api_net_state(true,1,1);

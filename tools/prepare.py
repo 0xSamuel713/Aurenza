@@ -6,7 +6,7 @@ TMP = ROOT/'.build'
 TARGET = 'x86_64-pc-windows-gnu'
 RUST = TMP/'rust'
 RUSH = TMP/'rush'
-ENGINE = TMP/'mozilla/core'
+ENGINE = TMP/'mozilla16201/core'
 REV = 'dbcbfa8177fb3529bbf709d6c8452941b71305d5'
 HASHES = {
     'cargo':'1c7b751ed40c744358beccc09cd037663ccc25a351c03ed1ab4c19defd4fecf6',
@@ -28,13 +28,13 @@ def prepare():
     for name in ['package.json','package-lock.json']:
         shutil.copy(ROOT/'tools'/name,TMP/'binaryen')
     sp.run([shutil.which('npm.cmd'),'ci','--ignore-scripts','--no-audit','--no-fund'],cwd=TMP/'binaryen',check=True)
-    installer=fetch('firefox.exe','https://archive.mozilla.org/pub/firefox/releases/162.0/win64/zh-CN/Firefox%20Setup%20162.0.exe',
-                    'a0097ba41295b40262091f24d66aec075d34d16983543edd02814a2ccf06a52e')
+    installer=fetch('firefox-162.0.1.exe','https://archive.mozilla.org/pub/firefox/releases/162.0.1/win64/zh-CN/Firefox%20Setup%20162.0.1.exe',
+                    '66e1f620d479ee041eb9a2e5764695fb0a091abe513109dcc0d208a8b8d98bb2')
     sp.run([shutil.which('pwsh') or 'powershell.exe','-NoProfile','-Command',
-            "$s=Get-AuthenticodeSignature .build/firefox.exe; if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notlike 'CN=Mozilla Corporation,*'){exit 1}"],cwd=ROOT,check=True)
+            "$s=Get-AuthenticodeSignature .build/firefox-162.0.1.exe; if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notlike 'CN=Mozilla Corporation,*'){exit 1}"],cwd=ROOT,check=True)
     if not (ENGINE/'xul.dll').exists():
         seven=shutil.which('7z') or os.environ.get('SEVENZIP') or r'C:\Program Files\AMD\CIM\Bin64\7z.exe'
-        sp.run([seven,'x','-y','-o'+str(TMP/'mozilla'),installer],check=True)
+        sp.run([seven,'x','-y','-o'+str(TMP/'mozilla16201'),installer],check=True)
     for pkg,sha in HASHES.items():
         name=pkg+'-1.100.1-'+TARGET
         path=fetch(pkg+'.tgz','https://static.rust-lang.org/dist/2026-11-27/'+name+'.tar.gz',sha)

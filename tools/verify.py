@@ -15,7 +15,7 @@ for script in [
     "tests/keys.py", "tests/center.py", "tests/sync.py", "tests/privacy.py", "tests/peer.py",
     "tests/wallet.py","tests/provider.py","tests/wallet_io.py","tests/wallet_ui.py",
     "tests/wallet_crash.py","tests/ai.py","tests/ai_ui.py","tests/ai_guard.py",
-    "tests/tunnel.py","tests/routes.py","tests/routing_integration.py","tests/tor_local.py","tests/repairs.py","tests/phase062.py","tests/brand.py","tools/package.py",
+    "tests/tunnel.py","tests/routes.py","tests/routing_integration.py","tests/tor_local.py","tests/repairs.py","tests/phase062.py","tests/brand.py","tests/support.py","tests/sleep.py","tools/package.py",
 ]:
     print("Running",script,flush=True)
     subprocess.run([sys.executable,"-X","utf8",root/script],cwd=root,check=True)

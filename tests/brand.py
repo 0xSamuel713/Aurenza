@@ -65,7 +65,7 @@ def main():
     with run(private=True) as d:results["private"]=check(d)
     with TemporaryDirectory(dir=TMP) as profile:
         current=driver.APP
-        old=ROOT/'dist/Phase6.2/Serein/runtime'
+        old=ROOT/'dist/Phase6.3/Aurenza/runtime'
         sealed=None
         rule="||upgrade-check.invalid^"
         if (old/'firefox.exe').exists():
@@ -74,7 +74,7 @@ def main():
                 with run(profile) as d:
                     oldState=inspect(d)
                     results["beforeUpgrade"]=[oldState["app"],oldState["engine"]]
-                    d.chrome('Services.prefs.setIntPref("serein.engine",2)')
+                    d.chrome('Services.prefs.setIntPref("serein.engine",0)')
                     js(d,"s.parseRules(arguments[0],true)",rule)
                     data=js(d,"return x.collect(['rules'],window)")
                     sealed=js(d,"return v.seal(arguments[0])",data)
@@ -96,7 +96,7 @@ def main():
             assert x["engine"]==x["home"]=="Google" and x["appDefault"]=="DuckDuckGo",x
             results["explicitChangeAfterRestart"]=x["engine"]
             assert choose(d,"DuckDuckGo")=="DuckDuckGo"
-    (TMP/'search-063.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n','utf8')
+    (TMP/'search-070.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n','utf8')
     print('Fresh, private, upgraded profile, address bar and persistent explicit engine passed')
 
 if __name__=="__main__":main()

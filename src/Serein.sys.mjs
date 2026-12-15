@@ -51,6 +51,7 @@ export const Shield={
     for(const topic of ["last-pb-context-exited","http-on-modify-request","http-on-stop-request","http-on-examine-response","http-on-examine-cached-response","http-on-examine-merged-response","browser:purge-session-history","browser-delayed-startup-finished"])
       Services.obs.addObserver(this,topic);
     this.active=true;
+    ChromeUtils.importESModule("resource:///modules/MemorySaver.sys.mjs").MemorySaver.init();
   },
   setLevel(value,flags){Privacy.apply(value,flags);this.refresh()},
   refresh(){
@@ -161,6 +162,12 @@ export const Shield={
     if(topic==="last-pb-context-exited"){this.forgetPrivate();return}
     if(topic==="browser:purge-session-history"){this.clear();return}
     if(topic==="browser-delayed-startup-finished"){
+      if(pref.getBoolPref("aurenza.support.available",false) &&
+         pref.getBoolPref("aurenza.support.reminders",true) && !pref.getBoolPref("aurenza.support.shown",false)){
+        subject.requestIdleCallback(()=>{
+          if(!subject.closed)ChromeUtils.importESModule("resource:///modules/Reminder.sys.mjs").Reminder.attach(subject);
+        });
+      }
       try{ChromeUtils.importESModule("resource:///modules/ShieldsPanel.sys.mjs").install(subject,this)}
       catch(e){console.error("Aurenza panel",e)}
       try{ChromeUtils.importESModule("resource:///modules/Wallet.sys.mjs").installWallet(subject)}

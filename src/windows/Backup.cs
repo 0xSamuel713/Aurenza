@@ -12,13 +12,13 @@ using System.Collections.Generic;
 using System.Reflection;
 [assembly:AssemblyTitle("Aurenza Backup")]
 [assembly:AssemblyProduct("Aurenza")]
-[assembly:AssemblyVersion("0.6.3.0")]
+[assembly:AssemblyVersion("0.7.0.1")]
 static class Backup {
     const long LegacyLimit=512L*1024*1024, Limit=8L*1024*1024*1024;
     const int MaxFiles=99999;
     static readonly Encoding Utf8=new UTF8Encoding(false,true);
     static readonly byte[] Magic=Encoding.ASCII.GetBytes("SEREIN4\n");
-    static readonly string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SereinPhase3","Profiles");
+    static readonly string Root=Path.Combine(Storage.ProfileRoot);
     static readonly HashSet<string> Skip=new HashSet<string>(StringComparer.OrdinalIgnoreCase){
         "parent.lock",".parentlock","lock","cache2","startupCache","shader-cache","thumbnails","minidumps","crashes","safebrowsing","pending_pings","datareporting","serein-device.json","serein-device.json.tmp","serein-wallet","serein-ai","serein-network","serein-tor"
     };

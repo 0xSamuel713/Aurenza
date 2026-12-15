@@ -1,4 +1,8 @@
 *{box-sizing:border-box}
+#introSetup{padding:14px 20px;margin-bottom:16px}
+#introSetup summary{cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid Highlight}button{border:1px solid ButtonText!important}}
 [hidden]{display:none!important}
 #centerNav{display:flex;gap:5px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:24px}
 #centerNav button{border:0;color:var(--sub);font-size:13px;padding:8px 12px}

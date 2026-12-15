@@ -1,16 +1,26 @@
-# Aurenza 0.6.3 · Windows x64 本地开发版
+# Aurenza 0.7.0-rc.1 · Windows x64 本地开发版
 
-Phase 6 沿用 Gecko、Rush、Shields 和数据中心。本地优先，手动同步默认关闭。不要用于真实钱包、金融账户或重要凭据。未上线、未公开分发。
+Aurenza 是基于 Gecko 的本地优先浏览器，使用 Rush 策略、原生 Shields 过滤和数据中心。手动同步默认关闭。当前仅提供开发源码，未经独立安全审计，请勿用于真实钱包、金融账户或重要凭据。
+
+从 [GitHub](https://github.com/0xSamuel713/Aurenza) 获取源码，按[构建指南](BUILD_GUIDE.md)编译后，从工作区 dist/Phase7 选择安装程序或便携包。尚无正式发布的二进制版本。Android 实验版使用 GeckoView，功能与桌面不同。macOS、Linux 和 iOS 均未提供可运行版本。
+
+![Windows 临时测试资料中的首页。地址栏条纹来自自动化模式](docs/brand/home-070.png)
+
+[构建指南](BUILD_GUIDE.md) · [参与贡献](CONTRIBUTING.md) · [问题与安全反馈](SECURITY.md) · [隐私](PRIVACY.md) · [变更记录](CHANGELOG.md) · [路线图](ROADMAP.md)
+
+本项目新增源码采用 MPL 2.0 文件级授权，详见 [LICENSE](LICENSE) 和 [第三方说明](NOTICE.md)。通过 Gecko 父进程、内容进程 Actor 和工作线程调用 Rush 策略、过滤库与平台组件。用户密钥、交易和网络保护仍需审计。
 
 ## 启动和安装
 
-- 在项目中打开 `dist\Phase6.3\Aurenza\Aurenza.exe`。无需安装 Firefox，也无需另外安装拦截扩展。必须保留相邻的 runtime 文件夹。直接运行其中的 firefox.exe 会跳过应用入口和独立资料路径。
-- 安装包为 `dist\Phase6.3\Aurenza-0.6.3-win64-Setup.exe`，默认安装到 `%LOCALAPPDATA%\Programs\Aurenza 0.6.3`，创建开始菜单快捷方式，不覆盖已有目录，不改变默认浏览器。未签名。卸载时先退出，删除安装目录和 Aurenza 0.6.3.lnk 即可。个人资料单独保留。
+- 在项目中打开 `dist\Phase7\Aurenza\Aurenza.exe`。无需安装 Firefox，也无需另外安装拦截扩展。必须保留相邻的 runtime 文件夹。直接运行其中的 firefox.exe 会跳过应用入口和独立资料路径。
+- 安装包为 dist/Phase7/Aurenza-0.7.0-rc.1-win64-Setup.exe 和同目录的 MSI，当前用户安装，默认目录为 %LOCALAPPDATA%/Programs/Aurenza RC。通过 Windows 已安装应用卸载，个人资料另行保留。EXE 支持选择安装位置、桌面与开始菜单快捷方式，不强制修改系统默认应用。Portable.zip 解压后完整保留在独立可写目录中，资料保存在便携版的 Data 目录。
 - 默认资料在 `%LOCALAPPDATA%\SereinPhase3\Profiles\Default`。从安装目录执行 `.\Aurenza.exe --profile Work` 可以创建或使用另一份资料。只允许 1 到 48 个 ASCII 字母、数字、短横线和下划线，首字符为字母或数字。一次只能有一个进程使用同一资料。为兼容旧版，安装版和工作区版本沿用原 Serein 的资料路径，不读已有 Firefox 浏览资料。
-- 从 0.3、0.3.1、0.4.0、0.5.0、0.6.0、0.6.1 或 0.6.2 升级请先退出旧版，再用 0.6.3 启动原有资料。首次打开时没有预填统计。按 Ctrl+T 查看首页。设置中的主页、Firefox 原有标签页、扩展程序、开发者工具、PDF 和密码管理等由上游提供，未逐个完成兼容性回归。
+- 从 0.3、0.3.1、0.4.0、0.5.0、0.6.0、0.6.1、0.6.2 或 0.6.3 升级请先退出旧版，再用 0.7.0-rc.1 启动原有资料。首次打开时没有预填统计。按 Ctrl+T 查看首页。设置中的主页、Firefox 原有标签页、扩展程序、开发者工具、PDF 和密码管理等由上游提供，未逐个完成兼容性回归。
 - 网页内容仍通过 Gecko 渲染，JavaScript 使用 SpiderMonkey。保留多进程、沙盒、站点隔离、扩展签名检查和硬件加速默认路径。Firefox 使用 chrome:// 作为内部资源协议，与 Chromium、Chrome WebView 和 Electron 无关。
 
 Aurenza 使用独立的窗口图标和 Windows 任务栏分组。已固定的旧版快捷方式仍会打开旧版。需要固定新版时，使用新安装目录的 Aurenza 快捷方式，或将工作区的 Aurenza.exe 固定到任务栏。旧版窗口和快捷方式不会被自动删除。
+
+工作区版本的 **设置 → 帮助与反馈 → 支持本项目** 提供自愿赞助入口。初始配置为空，未设置收款渠道时不计天数或提醒。填写公开信息后需重新构建。详见 [赞助配置与本地检查](docs/sponsorship.md)。
 
 ## 首页工具
 
@@ -121,5 +131,5 @@ python -X utf8 tools/verify.py
 python -X utf8 tools/check_upstream.py
 ```
 
-仅构建可运行目录可用 `python -X utf8 tools/build.py`。verify 依次执行构建、规则和隐私测试、界面测试、备份恢复、安装包生成与逐文件验证。check_upstream 是手动只读版本检查。上游变化时需更新固定版本、验证 Mozilla 签名、重新应用补丁并重新测试。此开发版禁用了原厂整包覆盖式更新，尚无自己签名的更新服务，使用前应检查版本安全状态。依赖和许可见 [NOTICE.md](NOTICE.md)，第一阶段背景见 [工程说明](docs/engineering.md)，本轮回归与剩余缺口见 [0.6.3 修复报告](docs/repairs-063.md)。
+仅构建可运行目录可用 `python -X utf8 tools/build.py`。verify 依次执行构建、规则和隐私测试、界面测试、备份恢复、安装包生成。独立执行 tests/install_rc.py 进行静默安装与逐文件验证。check_upstream 是手动只读版本检查。上游变化时需更新固定版本、验证 Mozilla 签名、重新应用补丁并重新测试。此开发版禁用了原厂整包覆盖式更新，尚无自己签名的更新服务，使用前应检查版本安全状态。依赖和许可见 [NOTICE.md](NOTICE.md)，第一阶段背景见 [工程说明](docs/engineering.md)，本轮回归与剩余缺口见 [0.6.3 修复报告](docs/repairs-063.md)。
 

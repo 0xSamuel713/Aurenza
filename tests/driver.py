@@ -4,7 +4,7 @@ from contextlib import contextmanager
 import json, socket, time, subprocess, tempfile, os, sys, base64
 ROOT=Path(__file__).resolve().parents[1]
 TMP=ROOT/'.build'
-APP=ROOT/'dist/Phase6.3/Aurenza/runtime'
+APP=ROOT/'dist/Phase7/Aurenza/runtime'
 class Driver:
     def __init__(self, sock):
         self.sock=sock
@@ -45,7 +45,7 @@ def run(profile=None,private=False,stock=False,extra_prefs=None):
             port=s.getsockname()[1]
         (profile/'user.js').write_text('user_pref("marionette.port", %d);\nuser_pref("devtools.console.stdout.content", true);\n'%port)
         log=(TMP/os.environ.get('SEREIN_TEST_LOG','stock.log' if stock else 'browser.log')).open('wb')
-        app=TMP/'mozilla/core' if stock else APP
+        app=TMP/'mozilla16201/core' if stock else APP
         args=[app/'firefox.exe']+([] if stock else ['-app',app/'browser/application.ini'])+['-no-remote','-profile',profile,'-headless','-marionette']
 
         with (profile/'user.js').open('a') as user:

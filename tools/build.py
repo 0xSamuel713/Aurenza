@@ -3,7 +3,7 @@ import base64,io,json,struct,zipfile,sys,os,shutil,subprocess as sp
 from pathlib import Path
 from prepare import ROOT,TMP,ENGINE
 SRC=ROOT/'src'
-OUT=ROOT/'dist/Phase6.3/Aurenza'
+OUT=ROOT/'dist/Phase7/Aurenza'
 APP=OUT/'runtime'
 HOME='chrome://serein/content/home.html'
 def readzip(path):
@@ -86,6 +86,8 @@ def build():
              'moz-src/toolkit/components/search/SearchEngineSelector.sys.mjs':[(search_return,search_defaults+'\n    '+search_return)],
              'moz-src/browser/components/DesktopActorRegistry.sys.mjs':[(registry,actor)]},{})
     settings=json.loads((SRC/'defaults.json').read_text())
+    sponsorship=(wallet/'sponsorship.json').read_bytes()
+    settings["aurenza.support.available"]=bool(json.loads(sponsorship))
     defaults='\n'.join('pref('+json.dumps(k)+','+json.dumps(v)+');' for k,v in settings.items())
     patches={
         'chrome/browser/content/browser/browser-init.js':[
@@ -94,13 +96,28 @@ def build():
       ChromeUtils.importESModule("resource:///modules/WindowBrand.sys.mjs").applyWindowBrand(window);
     } catch (error) { console.error("Aurenza desktop", error); }''')],
         'chrome/browser/content/browser/preferences/preferences.xhtml':[
+          ('        support-page="preferences"','        href="chrome://serein/content/help.html"'),
+          ('data-l10n-id="help-button-label2"','title="Help &amp; Feedback"'),
           ('<!-- Footer links -->','''<!-- Footer links -->
       <html:moz-page-nav-button id="serein-network" slot="secondary-nav" title="网络防护" iconsrc="chrome://serein/content/net.svg" href="chrome://serein/content/net.html">网络防护</html:moz-page-nav-button>
       <html:moz-page-nav-button id="serein-ai" slot="secondary-nav" title="AI 模型管理" iconsrc="chrome://serein/content/ai.svg" href="chrome://serein/content/ai.html#settings">AI 模型管理</html:moz-page-nav-button>
       <html:moz-page-nav-button id="serein-ownership" slot="secondary-nav" title="数据自主权" iconsrc="chrome://serein/content/mark.svg" href="chrome://serein/content/home.html#data">数据自主权</html:moz-page-nav-button>
       <html:moz-page-nav-button id="serein-settings" slot="secondary-nav" title="Shields &amp; AdBlock" iconsrc="chrome://serein/content/shield.svg" href="chrome://serein/content/home.html#shield">Shields &amp; AdBlock</html:moz-page-nav-button>''')],
         'chrome/browser/content/browser/preferences/preferences.js':[
-          ('    document.getElementById("addonsButton").addEventListener', '''    document.getElementById("serein-network").addEventListener("click", event => {
+          ('    document.getElementById("addonsButton").addEventListener', '''    const help = document.getElementById("helpButton");
+    const updateHelpLabel = () => {
+      const lang = Services.prefs.getStringPref("aurenza.help.language",Services.locale.appLocaleAsBCP47);
+      help.title = help.textContent = /^zh/i.test(lang) ? "帮助与反馈" : "Help & Feedback";
+      help.setAttribute("aria-label",help.title);
+    };
+    updateHelpLabel();
+    Services.prefs.addObserver("aurenza.help.language",updateHelpLabel);
+    window.addEventListener("unload", () => Services.prefs.removeObserver("aurenza.help.language",updateHelpLabel),{once:true});
+    help.addEventListener("click", event => {
+      event.preventDefault();
+      if (event.button < 2) window.browsingContext.topChromeWindow.openTrustedLinkIn("chrome://serein/content/help.html","tab");
+    });
+    document.getElementById("serein-network").addEventListener("click", event => {
       event.preventDefault();
       window.browsingContext.topChromeWindow.openTrustedLinkIn("chrome://serein/content/net.html","tab");
     });
@@ -135,7 +152,11 @@ def build():
     for f in (SRC/'network').glob('*.sys.mjs'): extra['modules/'+f.name]=f.read_bytes()
     icons={s:base64.b64encode((TMP/f'icon{s}.png').read_bytes()).decode('ascii')
            for s in (16,20,24,28,32,36,40,48,64,72,96)}
+    extra['modules/MemorySaver.sys.mjs']=(SRC/'desktop/MemorySaver.sys.mjs').read_bytes()
     extra['modules/WindowBrand.sys.mjs']=(SRC/'desktop/WindowBrand.sys.mjs').read_bytes()
+    extra['modules/Sponsorship.sys.mjs']=(wallet/'Sponsorship.sys.mjs').read_bytes()
+    extra['modules/sponsorship.json']=sponsorship
+    extra['modules/Reminder.sys.mjs']=(SRC/'support/Reminder.sys.mjs').read_bytes()
     extra['modules/WindowIcons.sys.mjs']=('export const png='+json.dumps(icons)+';').encode()
     for f in (SRC/'ai').glob('*.sys.mjs'): extra['modules/'+f.name]=f.read_bytes()
     extra['modules/LocalWorker.js']=( (SRC/'ai/Local.sys.mjs').read_bytes().replace(b'export function ',b'function ')+

@@ -1,0 +1,228 @@
+{
+  "host": "Windows 10 Home x64 10.0.19045",
+  "previousHead": "2736c92",
+  "date": "2026-12-15",
+  "initialSuiteExitSeconds": {
+    "provider.py": [
+      0,
+      15.67
+    ],
+    "subscriptions.py": [
+      0,
+      5.54
+    ],
+    "network.py": [
+      0,
+      12.98
+    ],
+    "ui.py": [
+      0,
+      9.95
+    ],
+    "data.py": [
+      0,
+      5.06
+    ],
+    "backup.py": [
+      0,
+      17.97
+    ],
+    "shields.py": [
+      0,
+      18.14
+    ],
+    "tabs.py": [
+      0,
+      9.55
+    ],
+    "context.py": [
+      0,
+      6.58
+    ],
+    "interaction.py": [
+      0,
+      6.48
+    ],
+    "video.py": [
+      0,
+      10.64
+    ],
+    "keys.py": [
+      0,
+      7.59
+    ],
+    "center.py": [
+      0,
+      11.79
+    ],
+    "sync.py": [
+      0,
+      11.51
+    ],
+    "privacy.py": [
+      0,
+      21.67
+    ],
+    "peer.py": [
+      0,
+      10.22
+    ],
+    "wallet.py": [
+      0,
+      20.13
+    ],
+    "wallet_io.py": [
+      0,
+      6.21
+    ],
+    "wallet_ui.py": [
+      0,
+      11.4
+    ],
+    "wallet_crash.py": [
+      0,
+      12.29
+    ],
+    "ai.py": [
+      0,
+      19.29
+    ],
+    "ai_ui.py": [
+      0,
+      5.85
+    ],
+    "ai_guard.py": [
+      0,
+      8.13
+    ],
+    "tunnel.py": [
+      0,
+      9.24
+    ],
+    "routes.py": [
+      0,
+      8.71
+    ],
+    "routing_integration.py": [
+      0,
+      13.13
+    ],
+    "tor_local.py": [
+      0,
+      5.52
+    ],
+    "repairs.py": [
+      0,
+      22.26
+    ],
+    "phase062.py": [
+      0,
+      29.78
+    ],
+    "brand.py": [
+      0,
+      23.25
+    ],
+    "support.py": [
+      0,
+      55.25
+    ]
+  },
+  "targetedRerunExit": {
+    "network": 0,
+    "ui": 0,
+    "sleep": 0,
+    "shields": 0,
+    "video": 0,
+    "wallet_ui": 0,
+    "support": 1,
+    "tabs": 0
+  },
+  "outputs": {
+    "Aurenza-0.7.0-rc.1-android-arm64-debug.apk": {
+      "sha256": "70919662da04ba87a71bd9cad8849d72d4086b250a318c2ad5e55ff1dbc03f32",
+      "bytes": 205469735
+    },
+    "Aurenza-0.7.0-rc.1-android-arm64-unsigned.aab": {
+      "sha256": "172145c7904fad2cd8eb1d4d23b41fadfddb6a5732829d90dd221eb6da5d8c21",
+      "bytes": 98084983
+    },
+    "Aurenza-0.7.0-rc.1-win64-Portable.zip": {
+      "sha256": "860ac180192856d0f401c1138f4aae372719fb0434602f3db6d9af5cee6a8c0b",
+      "bytes": 170848686
+    },
+    "Aurenza-0.7.0-rc.1-win64-Setup.exe": {
+      "sha256": "ff443aac526b33dd890e95a77bd5e26abfdb359c41983f196dad07733e07b77d",
+      "bytes": 166308864
+    },
+    "Aurenza-0.7.0-rc.1-win64.msi": {
+      "sha256": "d2b584d004633053b01a5f71452bb4464c84b10c624790ed6f2bb2510843038d",
+      "bytes": 166129664
+    }
+  },
+  "p7supportfix": [
+    "Public configuration passed. Rejected 132 unsafe/malformed combinations and invalid public addresses.",
+    "Empty configuration, no provider requests, preferences navigation, language and dismissal passed",
+    "Partial and malformed configuration, single network and close control passed",
+    "Display, clipboard and independent QR decode passed USDT_TRC20",
+    "Display, clipboard and independent QR decode passed USDT_ERC20",
+    "Display, clipboard and independent QR decode passed USDT_BEP20",
+    "Display, clipboard and independent QR decode passed USDC_ERC20",
+    "Viewport and dialog fit [1200, 810]",
+    "Viewport and dialog fit [768, 780]",
+    "Viewport and dialog fit [375, 690]",
+    "Viewport and dialog fit [320, 540]",
+    "Viewport and dialog fit [1200, 810]",
+    "Viewport and dialog fit [768, 780]",
+    "Viewport and dialog fit [375, 690]",
+    "Viewport and dialog fit [320, 540]",
+    "Four new tabs, null authority, no opener/referrer, 90-day deferral passed",
+    "Day 30 inline notice, dismissal and restart persistence passed",
+    "Private window has no notice or persistent reminder/language updates",
+    "Fullscreen and wallet-tab suppression, never and settings toggle passed",
+    "No counting while opted out, re-enable and active cooldown passed"
+  ],
+  "p7portable3": [
+    "Portable browser started, used local Data profile and closed cleanly."
+  ],
+  "p7installFinal": [
+    "Setup --dir 1",
+    "Setup --dir 0",
+    "Installed payload, HKCU protocol and unchanged default handlers passed",
+    "Invalid associations rejected",
+    "Setup --uninstall 0",
+    "Uninstall removed application and registration, preserved unrelated data"
+  ],
+  "p7isolated": [
+    "Shortcut icon, target and taskbar identity verified",
+    "Group Aurenza.Browser.Desktop. Big / small pixels different vs launcher 0 0. vs Gecko 956 244",
+    "Group Aurenza.Browser.Desktop. Big / small pixels different vs launcher 0 0. vs Gecko 956 244",
+    "Isolated profile removed after browser exit",
+    "Isolated profile removed after browser exit"
+  ],
+  "finalbuild": [
+    "",
+    "added 16 packages in 2s",
+    "easylist 58413 network, 24148 cosmetic",
+    "easyprivacy 56946 network, 2 cosmetic",
+    "1.8653ms",
+    "40770 Rush ABI and policy checks passed",
+    "Feed, continuation, mixed cards, multi-script, precision and escape checks passed",
+    "Player metadata, byte boundaries, nested responses, unrelated keys and pass-through passed",
+    "ok  \tserein.local/tunnel\t(cached)",
+    "Assembled Aurenza"
+  ],
+  "finalpackage": [
+    "Static syntax and credential-pattern checks: 167 files inspected",
+    "SBOM entries 220",
+    "aurenza.wxs",
+    "Aurenza-0.7.0-rc.1-win64.msi 166129664 d2b584d004633053b01a5f71452bb4464c84b10c624790ed6f2bb2510843038d",
+    "Aurenza-0.7.0-rc.1-win64-Setup.exe 166308864 ff443aac526b33dd890e95a77bd5e26abfdb359c41983f196dad07733e07b77d",
+    "Aurenza-0.7.0-rc.1-win64-Portable.zip 170848686 860ac180192856d0f401c1138f4aae372719fb0434602f3db6d9af5cee6a8c0b"
+  ],
+  "p7up": [
+    "Firefox packaged / upstream: 162.0.1 162.0.1",
+    "easylist packaged / upstream: 202612131409 202612151516 upstream SHA256 e907fc8440a33e31e58105a587123c9eed8bc67c0f283f77ccaca681ed924481",
+    "easyprivacy packaged / upstream: 202612131409 202612151506 upstream SHA256 fc751de186293565f0f00b54389e258b21305bc7c761789cf24285b242f78da4"
+  ]
+}

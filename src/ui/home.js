@@ -22,6 +22,11 @@ if(privateHome){
   $("total").parentElement.hidden=true;
   $("privateTitle").hidden=false;
 }
+if(!privateHome){
+  $("introSetup").hidden=prefs.getBoolPref("aurenza.welcome.done",false);
+  $("skipSetup").onclick=()=>{prefs.setBoolPref("aurenza.welcome.done",true);$("introSetup").hidden=true};
+  $("defaultApps").onclick=()=>Components.classes["@mozilla.org/uriloader/external-protocol-service;1"].getService(Components.interfaces.nsIExternalProtocolService).loadURI(Services.io.newURI("ms-settings:defaultapps"));
+}
 const levels = ["暂停过滤","标准","增强","最高","自定义"];
 const reasons = ["放行","广告","追踪","自定义","第三方脚本"];
 const names = ["ads","trackers"];
@@ -283,6 +288,12 @@ document.addEventListener("visibilitychange",()=>{
   if(!$("shield").hidden){sites();window.refreshShields?.()}
   update()
 });
-setInterval(()=>{if(!document.hidden)update()},2000);
+let refreshTimer;
+function scheduleRefresh(){
+  clearInterval(refreshTimer);
+  if(!document.hidden&&!privateHome)refreshTimer=setInterval(update,2000);
+}
+document.addEventListener("visibilitychange",scheduleRefresh);
+scheduleRefresh();
 update();
 

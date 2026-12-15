@@ -1,0 +1,5 @@
+See NOTICE.md for the distribution inventory, LICENSE for MPL 2.0 and about:license for Gecko notices.
+Windows packages include Shields-LICENSES.txt, Wallet-LICENSES.txt, Network-LICENSES.txt,
+Binaryen-LICENSE.txt, age/LICENSE, Tor license files and sbom.cdx.json.
+Android uses Mozilla GeckoView 162.0.20261214154921 and AndroidX dependencies.
+WiX 3.14.1 and Gradle are build tools. Public redistribution still requires a license, source availability and trademark review.

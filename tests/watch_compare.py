@@ -8,7 +8,7 @@ patched=driver.APP
 old=driver.ROOT/'dist/Phase3/Serein/runtime'
 rows=[]
 for label,browser,runtime in [
-    ("Serein 0.3","serein",old), ("Aurenza 0.6.3","serein",patched),
+    ("Serein 0.3","serein",old), ("Aurenza 0.7.0-rc.1","serein",patched),
     ("Firefox","firefox",patched), ("Firefox + uBO","ubo",patched), ("Brave","brave",patched)]:
     if not (runtime/'firefox.exe').exists():continue
     driver.APP=runtime

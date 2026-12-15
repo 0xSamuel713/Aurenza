@@ -106,4 +106,6 @@ for(const x of [-1n,0n,4n,5n,180n,181n,899n,900n]){
   for(const y of [1n,5n])assert.equal(check("api_net_state",i,x,y),Number(i&&x>=0&&x<=180&&y<5));
  }
 }
+for(const n of [-1n,0n,29n,30n,60n,120n,240n]) for(const limit of [0n,1n,30n,60n,120n,180n])
+ for(const veto of [false,true]) assert.equal(check("api_sleep",n,limit,veto),Number(!veto&&[30n,60n,120n].includes(limit)&&n>=limit));
 console.log(checked,"Rush ABI and policy checks passed");

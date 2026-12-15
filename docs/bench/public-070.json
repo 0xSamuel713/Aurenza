@@ -1,0 +1,110 @@
+[
+  {
+    "requested": "www.google.com",
+    "host": "www.google.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.youtube.com",
+    "host": "www.youtube.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "mail.google.com",
+    "host": "accounts.google.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.facebook.com",
+    "host": "www.facebook.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.instagram.com",
+    "host": "www.instagram.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.tiktok.com",
+    "host": "www.tiktok.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.reddit.com",
+    "host": "www.reddit.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "x.com",
+    "host": "x.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "github.com",
+    "host": "github.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "chatgpt.com",
+    "host": "chatgpt.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "www.ebay.com",
+    "host": "www.ebay.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  },
+  {
+    "requested": "meet.google.com",
+    "host": "workspace.google.com",
+    "https": true,
+    "state": "complete",
+    "status": 200,
+    "content": true,
+    "errorPage": false
+  }
+]

@@ -1,4 +1,4 @@
-# Aurenza 0.6.3 · 本机开发构建
+# Aurenza 0.7.0-rc.1 · 本机开发构建
 
 本项目 SVG 图标由 tools/branding 下锁定的 @resvg/resvg-js 2.6.2（MPL-2.0）在构建时渲染，安装包不含该渲染器。
 
@@ -16,7 +16,7 @@
 
 ## 运行时与修改
 
-- Firefox 162.0 中文版 Windows x64，Build ID 20261202184225，源码标识 5edea51bc9616b29e820e8c724a5b003c1db90c1。[对应上游源码包](https://archive.mozilla.org/pub/firefox/releases/162.0/source/firefox-162.0.source.tar.xz)。原始安装程序 SHA-256 为 a0097ba41295b40262091f24d66aec075d34d16983543edd02814a2ccf06a52e。原始程序经 Authenticode 校验。其签名不覆盖修改后的资源、启动器或本地安装包。
+- Firefox 162.0.1 中文版 Windows x64，Build ID 20261214154921，源码标识 fdd738b6e67272b321ff9d63b5fe032badd32d90。[对应上游源码包](https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/firefox-162.0.1.source.tar.xz)。原始安装程序 SHA-256 为 66e1f620d479ee041eb9a2e5764695fb0a091abe513109dcc0d208a8b8d98bb2。原始程序经 Authenticode 校验。其签名不覆盖修改后的资源、启动器或本地安装包。
 - Firefox 中 MPL 2.0 覆盖的文件保留该许可证，副本见 LICENSE。随包库、字体、媒体组件等另有条款。完整上游许可入口为 about:license。修改集中于工具生成的两个 omni.ja、browser/application.ini 和 distribution/policies.json。对应本地源码位于项目 src 和 tools。Firefox 商标与部分图标仍存在于上游二进制和资源，发布前必须另行处理。参阅 [Mozilla 分发政策](https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/)。
 - 规则来源为 [The EasyList authors](https://easylist.to/)，EasyList 和 EasyPrivacy 原文在 filters 目录。版本与哈希见 subscriptions.json。内置索引包含受支持的网络规则、弹窗和元素选择器子集。原列表及其派生规则数据采用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，另见[原许可说明](https://easylist.to/pages/licence.html)。其他在线订阅由用户选择下载，不随安装包分发。
 - [Ghostery adblocker](https://github.com/ghostery/adblocker) 2.20.3 使用 MPL 2.0，仅引入静态匹配组件。传递依赖版本和许可文本见安装目录 Shields-LICENSES.txt，构建版本和完整性哈希见 tools/shields/package-lock.json。

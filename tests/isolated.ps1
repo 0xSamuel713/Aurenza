@@ -1,8 +1,8 @@
 # Exercise only the windows created by this test, with two fresh profile IDs.
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'shell.ps1')
-$exe=(Resolve-Path "dist/Phase6.3/Aurenza/Aurenza.exe").Path
-$runtime=(Resolve-Path "dist/Phase6.3/Aurenza/runtime/firefox.exe").Path
+$exe=(Resolve-Path "dist/Phase7/Aurenza/Aurenza.exe").Path
+$runtime=(Resolve-Path "dist/Phase7/Aurenza/runtime/firefox.exe").Path
 Test-AurenzaLink $exe
 $root=Join-Path $env:LOCALAPPDATA "SereinPhase3\Isolated"
 $skip=@(Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName)

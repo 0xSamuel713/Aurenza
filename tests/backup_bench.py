@@ -27,7 +27,7 @@ def measure(app,op,*args):
             time.sleep(.015)
         out,err=process.communicate()
         if process.returncode:raise RuntimeError(err[-150:])
-    rows.append(dict(version="0.6.3" if app==current else "0.6.1",task=op,
+    rows.append(dict(version="0.7.0-rc.1" if app==current else "0.6.1",task=op,
       wallMs=round((time.perf_counter()-started)*1000),sampledPeakRSSMiB=round(peak/2**20,1)))
 def digest(file):
     with file.open('rb') as f:return hashlib.file_digest(f,'sha256').digest()

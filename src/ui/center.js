@@ -5,6 +5,8 @@ const {Data:ownership}=ChromeUtils.importESModule("resource:///modules/Data.sys.
 const {PrivateBrowsingUtils:privateWindows}=ChromeUtils.importESModule("resource://gre/modules/PrivateBrowsingUtils.sys.mjs");
 const confidential=privacy.isolated||privateWindows.isWindowPrivate(chromeWin);
 const ordinary=()=>{if(confidential)throw Error("请在普通窗口中操作")};
+$("sleepMinutes").value=String(prefs.getIntPref("aurenza.sleep",0));
+$("sleepMinutes").onchange=()=>{ordinary();prefs.setIntPref("aurenza.sleep",Number($("sleepMinutes").value))};
 function web3Controls(){
  for(const key of ["enabled","wallet","provider"]){
    const box=$("web3"+key);

@@ -22,8 +22,8 @@ def compile_exe(src,dest,*flags):
 def package():
     OUT.mkdir(exist_ok=True,parents=True)
     logo()
-    compile_exe('Launcher.cs',OUT/'Aurenza.exe')
-    compile_exe('Backup.cs',OUT/'Aurenza-Backup.exe','/r:System.IO.Compression.dll')
+    compile_exe('Launcher.cs',OUT/'Aurenza.exe',SRC/'windows/Storage.cs')
+    compile_exe('Backup.cs',OUT/'Aurenza-Backup.exe',SRC/'windows/Storage.cs','/r:System.IO.Compression.dll')
     age=fetch('age.zip','https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip',
               '127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f')
     with zipfile.ZipFile(age) as z:
@@ -35,12 +35,13 @@ def package():
         notices.append(f"{package['name']} {package['version']} ({package.get('license','see below')})\n"+path.read_text(encoding='utf8'))
     assert any('@ghostery/adblocker ' in s for s in notices)
     (OUT/'Shields-LICENSES.txt').write_text('\n\n'.join(notices),encoding='utf8')
-    for name in ['NOTICE.md','LICENSE','README.md']:
+    for name in ['NOTICE.md','LICENSE','README.md','SECURITY.md','THIRD_PARTY_NOTICES','BUILD_GUIDE.md','PRIVACY.md','CHANGELOG.md','ROADMAP.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md']:
         shutil.copy(ROOT/name,OUT)
     docs=OUT/'docs'
     (docs/'bench').mkdir(exist_ok=True,parents=True)
     (docs/'brand').mkdir(exist_ok=True)
     shutil.copy(TMP/'icon128.png',docs/'brand/aurenza.png')
+    shutil.copy(ROOT/'docs/brand/home-070.png',docs/'brand')
     for doc in (ROOT/'docs').glob('*.md'):
         shutil.copy(doc,docs)
     for report in (ROOT/'docs/bench').glob('*06[23].json'):
@@ -54,25 +55,17 @@ def package():
         licenses.append(dep['name']+' '+dep['version']+'\n'+path.read_text(encoding="utf8"))
     assert len(licenses)>=9
     (OUT/'Wallet-LICENSES.txt').write_text('\n\n'.join(licenses),encoding="utf8")
-    archive=TMP/'payload.zip'
-    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+    from msi import build_msi,checksum,NAME
+    (OUT/'aurenza-rc.install').write_text(NAME)
+    from release_checks import check,inventory
+    check()
+    inventory()
+    build_msi(compile_exe)
+    archive=OUT.parent/(NAME+'-Portable.zip')
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=4) as z:
         for path in sorted(OUT.rglob('*')):
-            if path.is_file(): z.write(path,path.relative_to(OUT))
-    dest=OUT.parent/'Aurenza-0.6.3-win64-Setup.exe'
-    compile_exe('Setup.cs',dest,'/r:System.IO.Compression.dll','/resource:'+str(archive)+',payload',SRC/'windows/ShellIdentity.cs')
-    with tempfile.TemporaryDirectory(dir=TMP) as tmp:
-        extracted=Path(tmp)/'install'
-        sp.run([dest,'--extract',extracted],check=True)
-        def hashes(base):
-            result={}
-            for p in base.rglob('*'):
-                if p.is_file():
-                    with p.open('rb') as f: result[p.relative_to(base)]=hashlib.file_digest(f,'sha256').hexdigest()
-            return result
-        assert hashes(extracted)==hashes(OUT)
-        assert sp.run([dest,'--extract',extracted]).returncode!=0
-        print('Verified installer payload and overwrite protection')
-    with dest.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
-    dest.with_suffix('.sha256').write_text(digest+'  '+dest.name+'\n')
-    print(dest.name,dest.stat().st_size,digest)
+            if path.is_file() and path.name!='aurenza-rc.install':z.write(path,'Aurenza/'+path.relative_to(OUT).as_posix())
+        z.writestr('Aurenza/portable.flag','Profiles in Data')
+    with zipfile.ZipFile(archive) as z:assert z.testzip() is None
+    checksum(archive)
 if __name__=='__main__': package()
