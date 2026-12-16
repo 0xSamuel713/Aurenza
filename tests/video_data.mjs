@@ -74,4 +74,41 @@ for(const obj of [{other:{contents:[promoted]}},{contents:[{...keep,...promoted}
 const exact='{"contents":[{"adSlotRenderer":{}},{"videoRenderer":{"id":9007199254740997,"title":"\\u003c/script>"}}]}';
 assert.ok(filterPlayer(exact).endsWith('{"videoRenderer":{"id":9007199254740997,"title":"\\u003c/script>"}}]}'));
 console.log("Feed, continuation, mixed cards, multi-script, precision and escape checks passed");
+const encodeMobile=obj=>JSON.stringify(obj).replace(/["'{}\[\]\\\/]/g,c=>
+  c==="/"||c==="\\"?"\\"+c:"\\x"+c.charCodeAt(0).toString(16));
+const mobile=(data)=>initial+"'"+encodeMobile(data)+"'"+trailer;
+const decodeMobile=html=>JSON.parse(html.slice(initial.length+1,-trailer.length-1)
+  .replace(/\\(?:x([0-9a-f]{2})|(.))/g,(_,hex,c)=>hex?String.fromCharCode(parseInt(hex,16)):c));
+const organic={videoWithContextRenderer:{title:"中文 ' \" \\ /"},...promoted};
+for(const [data,want] of [[{contents:[promoted,organic,promoted]},{contents:[organic]}],
+                         [{...meta,...fields},clean]]){
+  const input=mobile(data);
+  for(const step of [1,17,input.length]){
+    let output="";
+    const p=new PlayerStream(true,s=>output+=s,()=>{});
+    for(let i=0;i<input.length;i+=step)p.write(input.slice(i,i+step));
+    p.write("",true);
+    assert.equal(output.length,input.length);
+    assert.deepEqual(decodeMobile(output),want);
+  }
+}
+const encoded=mobile({contents:[promoted]});
+for(const input of [encoded.replace("adSlot","\\u0061dSlot"),encoded.replace("adSlot","'adSlot"),
+                    encoded.replace("';","'+unknown;"),encoded.replace("\\x22","\\xZZ")]){
+  assert.equal(filterPlayer(input,true),input);
+}
+console.log("Mobile escaped assignments, mixed entries, malformed input and byte boundaries passed");
+const sequence=obj=>mobile(obj).replace("ytInitialData","ytInitialReelWatchSequenceResponse");
+const organicReel={command:{reelWatchEndpoint:{videoId:"v",adClientParams:"metadata"}}};
+const adReel={command:{reelWatchEndpoint:{isAd:true,adClientParams:"ad"}}};
+const nextPage={command:{continuationCommand:{token:"opaque"}}};
+const mixed={...promoted,shortsLockupViewModel:{videoId:"safe"}};
+const reels={entries:[organicReel,promoted,adReel,mixed,nextPage]};
+const reelResult={entries:[organicReel,mixed,nextPage]};
+const sourceSequence=sequence(reels);
+const sequenceOut=filterPlayer(sourceSequence,true);
+assert.equal(sequenceOut.length,sourceSequence.length);
+assert.deepEqual(decodeMobile(sequenceOut.replace("ytInitialReelWatchSequenceResponse","ytInitialData")),reelResult);
+assert.deepEqual(JSON.parse(filterPlayer(JSON.stringify({reelWatchSequenceResponse:reels}))),{reelWatchSequenceResponse:reelResult});
+console.log("Shorts escaped sequence, organic video and continuation preservation passed");
 console.log("Player metadata, byte boundaries, nested responses, unrelated keys and pass-through passed");

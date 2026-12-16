@@ -20,11 +20,21 @@ python -X utf8 tools/package.py
 
 使用 JDK 17、Android SDK Platform 37.2、Build Tools 36.0.0 和 Gradle 9.4.1。Android Gradle Plugin 9.2.1 的版本组合见 [Android 编译工具文档](https://developer.android.com/build/releases/agp-9-2-0-release-notes)。设置 JAVA_HOME 和 ANDROID_HOME。Windows 工具链若无法读取中文路径，请从指向项目的 ASCII 联接目录运行。首次构建需访问 Google、Maven Central 和 Mozilla Maven。
 
+使用 Node.js 22 或更高版本。Android 构建从仓库中的两份列表原文生成本地索引。首次安装匹配器依赖需要 npm，已有匹配版本的 .build/phase2 依赖时可跳过安装。
+
 ```powershell
-gradle -p android :app:assembleDebug :app:bundleRelease
+npm ci --prefix tools/shields --ignore-scripts --no-fund --no-audit
+gradle -p android :app:assembleDebug :app:assembleRelease :app:bundleRelease :app:lintRelease
+node tests/android_lists.mjs
+node tests/android_video.mjs
+node tests/video_data.mjs
 ```
 
+模拟器测试见 [Android 规则与视频验证](docs/android-lists-review.md)。修改内置过滤脚本或生成内容时请同步提升对应 WebExtension 的版本。
+
 产物位于 android/app/build/outputs。调试 APK 只用于本地测试。Release AAB 未配置正式签名，不可作为上架包。禁止将生产密钥或个人资料放入项目。
+
+Android 执行 `gradle -p android :app:assembleRelease :app:bundleRelease :app:assembleDebug` 后运行 `python -X utf8 tools/android_artifacts.py --review`。构建核对 android/app/runtime.sha256 中的 Maven 坐标与 SHA-256，依赖变更需重新核对 POM、许可和原始文件。审查输出的 APK、AAB 未签名，不能分发。
 
 ## 其他平台
 

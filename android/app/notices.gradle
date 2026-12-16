@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MPL-2.0
+// Both variants have the same runtime dependencies. Review changes before
+// updating runtime.sha256. Each line is a Maven coordinate and artifact SHA-256.
+def pins = file('runtime.sha256')
+def mpl = rootProject.file('../LICENSE')
+def generated = layout.buildDirectory.dir('generated/noticeAssets')
+android.sourceSets.main.assets.srcDir(generated.get().asFile)
+def generate = tasks.register('generateRuntimeNotices') {
+    inputs.files(pins, mpl)
+    inputs.files(configurations.releaseRuntimeClasspath, configurations.debugRuntimeClasspath)
+    outputs.dir(generated)
+    doLast {
+        def expected = pins.readLines('UTF-8').collectEntries { line ->
+            def (id, sha) = line.tokenize()
+            [(id): sha]
+        }
+        def artifacts = [:]
+        def hashes = [:]
+        [configurations.releaseRuntimeClasspath, configurations.debugRuntimeClasspath].each { cp ->
+            def seen = [] as Set
+            cp.resolvedConfiguration.resolvedArtifacts.each { a ->
+                def id = a.moduleVersion.id.toString()
+                if (!hashes.containsKey(a.file)) {
+                    def dig = java.security.MessageDigest.getInstance('SHA-256')
+                    a.file.withInputStream { it.eachByte(131072) { buf, n -> dig.update(buf,0,n) } }
+                    hashes[a.file] = dig.digest().encodeHex().toString()
+                }
+                if (expected[id] != hashes[a.file]) throw new GradleException("Review runtime artifact: " + id)
+                seen.add(id)
+                artifacts[id] = a.file
+            }
+            if (seen != expected.keySet()) throw new GradleException("Runtime inventory changed: " + cp.name)
+        }
+        def out = generated.get().dir('licenses').asFile
+        out.mkdirs()
+        def index = new StringBuilder('Aurenza • MPL-2.0\nhttps://github.com/0xSamuel713/Aurenza\n\n')
+        index.append('GeckoView source revision fdd738b6e67272b321ff9d63b5fe032badd32d90\n')
+        index.append('https://archive.mozilla.org/pub/firefox/releases/162.0.1/source/firefox-162.0.1.source.tar.xz\n')
+        index.append('Google Play services SDK terms\nhttps://developers.google.com/android/guides/terms\n\n')
+        def notices = [:]
+        def apache = null
+        expected.keySet().sort().each { id ->
+            def gms = id.startsWith('com.google.android.gms:')
+            def license = gms ? 'Android SDK License' :
+                    (id.startsWith('org.mozilla.geckoview:') ? 'MPL-2.0' : 'Apache-2.0')
+            index.append(id).append('  ').append(license).append('\n')
+            if (gms || id.startsWith('androidx.annotation:annotation-jvm:')) {
+                new java.util.zip.ZipFile(artifacts[id]).withCloseable { zip ->
+                    def path = gms ? 'third_party_licenses.txt' : 'META-INF/androidx/annotation/annotation/LICENSE.txt'
+                    def entry = zip.getEntry(path)
+                    if (!entry || entry.size < 1000) throw new GradleException('Missing notices: ' + id)
+                    def body = zip.getInputStream(entry).getText('UTF-8')
+                    if (gms) notices.computeIfAbsent(body) { [] }.add(id)
+                    else apache = body
+                }
+            }
+        }
+        if (!apache || notices.isEmpty()) throw new GradleException('Missing runtime license texts')
+        new File(out, 'components.txt').setText(index.toString(), 'UTF-8')
+        new File(out, 'apache.txt').setText(apache, 'UTF-8')
+        new File(out, 'mpl.txt').bytes = mpl.bytes
+        new File(out, 'google.txt').withWriter('UTF-8') { w ->
+            notices.each { text, ids -> w.write(ids.join('\n') + '\n\n' + text + '\n\n') }
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn(generate) }

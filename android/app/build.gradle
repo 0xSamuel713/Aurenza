@@ -8,14 +8,58 @@ android {
         targetSdk 37
         versionCode 70001
         versionName '0.7.0-rc.1'
-        ndk { abiFilters 'arm64-v8a' }
+        testInstrumentationRunner 'org.aurenza.browser.ListChecks'
     }
-    buildTypes { debug { applicationIdSuffix '.debug' } }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            ndk { abiFilters(providers.gradleProperty('uiEmulator').isPresent() ? 'x86_64' : 'arm64-v8a') }
+        }
+        release { ndk { abiFilters 'arm64-v8a' } }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
 dependencies {
+    implementation 'androidx.activity:activity:1.0.0'
+    // Compile against the same AndroidX versions as GeckoView's runtime.
+    constraints {
+        implementation 'androidx.annotation:annotation:1.11.0'
+        implementation 'androidx.core:core:1.19.1'
+        implementation 'androidx.collection:collection:1.7.0'
+        implementation 'androidx.lifecycle:lifecycle-runtime:2.11.0'
+        implementation 'androidx.lifecycle:lifecycle-viewmodel:2.11.0'
+        implementation 'androidx.lifecycle:lifecycle-common:2.11.0'
+        implementation 'androidx.arch.core:core-common:2.2.0'
+    }
     implementation 'org.mozilla.geckoview:geckoview:162.0.20261214154921'
 }
+apply from: 'notices.gradle'
+
+// Keep a single parser for Gecko desktop and GeckoView's synchronous listeners.
+def shieldAssets = layout.buildDirectory.dir('generated/shieldAssets')
+android.sourceSets.main.assets.srcDir(shieldAssets.get().asFile)
+def sharedParser = tasks.register('generateShieldParser', Sync) {
+    into(shieldAssets)
+    from(rootProject.file('../src/shields/VideoData.sys.mjs')) {
+        into 'video'
+        rename { 'parser.js' }
+        filteringCharset = 'UTF-8'
+        filter { line -> line.replaceFirst('^export ', '') }
+    }
+}
+tasks.named('preBuild').configure { dependsOn(sharedParser) }
+
+def ruleAssets = layout.buildDirectory.dir('generated/ruleAssets')
+android.sourceSets.main.assets.srcDir(ruleAssets.get().asFile)
+def indexes = tasks.register('compileMobileLists', Exec) {
+    workingDir rootProject.file('..')
+    inputs.files(['tools/shields/android.mjs','tools/shields/package-lock.json',
+                  'src/shields/filters.mjs','filters/easylist.txt','filters/easyprivacy.txt']
+                  .collect { rootProject.file('../'+it) })
+    outputs.dir(ruleAssets)
+    commandLine 'node','tools/shields/android.mjs'
+}
+tasks.named('preBuild').configure { dependsOn(indexes) }

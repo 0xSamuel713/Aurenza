@@ -10,6 +10,12 @@
 - 独立 Tor 程序来自 [Tor Expert Bundle 16.0.4 Windows x64](https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz)。使用 Tor 0.4.9.18 原始可执行文件，随附 tor 目录中的许可证。该二进制自报 GPL 3.0，未做公开分发所需的源码提供与许可证审查。没有分发 Tor Browser，也未包含桥接传输程序。本机构建时用 OpenPGP.js 验证上游签名，构建脚本校验固定包哈希。
 - 本地验证使用独立程序和临时密钥。测试对端、测试配置与密钥不打包。
 
+## Android 运行时
+
+Android 的「开源许可 → 过滤规则与匹配引擎」列出 EasyList、EasyPrivacy 来源、版本、原文 SHA-256、匹配器及其运行时依赖的许可文本。随包索引由 filters 中的两份原文经 tools/shields/android.mjs 编译，使用下文列明的规则许可。移动端未加载弹窗规则，仅应用受支持的网络规则及部分元素选择器。
+
+Android 客户端使用 GeckoView 162.0.20261214154921。其 Maven 元数据中的源码修订为 fdd738b6e67272b321ff9d63b5fe032badd32d90，与下文 Firefox 源码版本一致。应用的「选项 → 开源许可」提供运行时组件清单、MPL 2.0、Apache 2.0、Google Play 服务依赖声明及 Gecko 许可入口。Google Play 服务 SDK 本身另受[相关条款](https://developers.google.com/android/guides/terms)约束。公开分发前还须提供与实际构建匹配的 Aurenza 源码。
+
 ## AI 组件
 
 本机摘录使用项目的 TF-IDF 实现。加密记录复用项目已有的 TweetNaCl 和 Firefox OSKeyStore。没有随包分发语言模型、LM Studio、Ollama、llama.cpp 或云端 SDK。外部程序及模型需遵守其各自许可证，登记时的 SHA-256 只能检查文件是否变化。测试使用 Python 的 ReportLab、python-docx、openpyxl、python-pptx 和 Pillow 生成临时文档，均不进入运行包。

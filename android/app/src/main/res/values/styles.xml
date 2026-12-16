@@ -1,0 +1,10 @@
+<resources>
+    <style name="AurenzaTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101827</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#65E9D1</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
