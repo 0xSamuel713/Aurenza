@@ -31,6 +31,10 @@ static class Backup {
         pi.CreateNoWindow=true;
         pi.RedirectStandardInput=encrypt;
         pi.RedirectStandardOutput=decrypt;
+        // Framework's redirected StreamWriter can emit a UTF-8 BOM before the
+        // first binary write. Keep the same console code page without a BOM.
+        if(encrypt && Console.InputEncoding.CodePage==Utf8.CodePage)
+            Console.InputEncoding=Utf8;
         return Process.Start(pi);
     }
     static void Check(Process p) {
@@ -182,8 +186,14 @@ static class Backup {
                     using(var input=p.StandardOutput.BaseStream)
                     using(var reader=new BinaryReader(input,Utf8,true)) {
                         byte[] prefix=reader.ReadBytes(Magic.Length);
+                        // Older CP65001 saves have exactly one BOM before SEREIN4.
+                        bool oldUtf8=prefix.Length==Magic.Length && prefix[0]==0xef && prefix[1]==0xbb && prefix[2]==0xbf;
+                        if(oldUtf8){
+                            Buffer.BlockCopy(prefix,3,prefix,0,Magic.Length-3);
+                            for(int i=Magic.Length-3;i<Magic.Length;i++)prefix[i]=reader.ReadByte();
+                        }
                         if(BitConverter.ToString(prefix)==BitConverter.ToString(Magic))ReadStream(input,stage);
-                        else if(prefix.Length==Magic.Length&&prefix[0]=='P'&&prefix[1]=='K')Legacy(input,prefix,stage);
+                        else if(!oldUtf8&&prefix.Length==Magic.Length&&prefix[0]=='P'&&prefix[1]=='K')Legacy(input,prefix,stage);
                         else throw new InvalidDataException("不支持的备份格式");
                     }
                     // Do not publish the staging directory until age authenticates the final chunk.

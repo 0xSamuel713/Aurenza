@@ -1,12 +1,13 @@
 """Real Firefox profile, ephemeral keys, isolated outputs and damage checks."""
 from driver import APP, TMP, run
 from pathlib import Path
-import subprocess, tempfile, os, uuid, shutil, hashlib, io, zipfile
+import subprocess, tempfile, os, uuid, shutil, hashlib, io, zipfile, gzip, struct
 profiles=Path(os.environ['LOCALAPPDATA'])/'SereinPhase3/Profiles'
 tag='test'+uuid.uuid4().hex
 original=profiles/tag
 restored=profiles/(tag+'R')
 legacy=profiles/(tag+'L')
+utf8_old=profiles/(tag+'U')
 def call(*args,success=True):
     result=subprocess.run([APP.parent/'Aurenza-Backup.exe',*args],capture_output=True,timeout=120)
     if (result.returncode==0)!=success:
@@ -38,6 +39,19 @@ with tempfile.TemporaryDirectory(dir=TMP) as temp:
             f.seek(-32,2); f.write(os.urandom(32))
         call('save',tag,pub,out)
         assert b'test-private.example' not in out.read_bytes()
+        age=APP.parent/'age/age.exe'
+        # The decrypted header must be binary even on UTF-8 Windows runners.
+        assert subprocess.check_output([age,'-d','-i',key,out]).startswith(b'SEREIN4\n')
+        entry=b'prefs.js'
+        body=b'// CP65001'
+        packed=struct.pack('<ii',162,len(entry))+entry+struct.pack('<q',len(body))+body+struct.pack('<iiq',0,1,len(body))
+        for n in (2,1):
+            old=path/f'utf8-{n}.age'
+            raw=b'\xef\xbb\xbf'*n+b'SEREIN4\n'+gzip.compress(packed)
+            subprocess.run([age,'-r',pub.read_text().strip(),'-o',old],input=raw,check=True)
+            call('restore',utf8_old.name,key,old,success=n==1)
+            assert utf8_old.exists()==(n==1)
+        assert (utf8_old/'prefs.js').read_bytes()==body
         call('save',tag,pub,out,success=False)
         broken=path/'broken.age'
         broken.write_bytes(out.read_bytes()[:-5])
@@ -73,6 +87,6 @@ with tempfile.TemporaryDirectory(dir=TMP) as temp:
             assert dr.chrome('return ChromeUtils.importESModule("resource:///modules/Serein.sys.mjs").Shield.rules==="||test-private.example^"')
         print('Verified 513 MiB + legacy v3, exclusions, encrypted profile round trip,',len(files),'files, browser restart, lock, truncation and overwrite checks')
     finally:
-        for folder in [original,restored,legacy]:
+        for folder in [original,restored,legacy,utf8_old]:
             assert folder.parent==profiles and folder.name.startswith(tag)
             if folder.is_dir(): shutil.rmtree(folder)
