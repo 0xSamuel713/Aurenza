@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+ytm-ad-slot-renderer, ytm-promoted-video-renderer, ytm-promoted-sparkles-web-renderer,
+ytm-in-feed-ad-layout-renderer, ytm-display-ad-renderer, ytm-search-pyv-renderer,
+ytd-ad-slot-renderer, ytd-display-ad-renderer,
+ytd-in-feed-ad-layout-renderer, ytd-search-pyv-renderer, ytd-promoted-video-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytm-reel-shelf-renderer ytm-reel-item-renderer[is-ad]:not([is-ad="false"]),
+ytd-reel-shelf-renderer ytd-reel-item-renderer[is-ad]:not([is-ad="false"]),
+ytd-rich-item-renderer:has(>#content>:is(ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer):only-child),
+ytm-rich-item-renderer:has(>ytm-ad-slot-renderer:only-child),
+#masthead-ad:has(ytd-ad-slot-renderer), ytd-companion-slot-renderer:has(ytd-ad-slot-renderer) {
+  display: none !important;
+}

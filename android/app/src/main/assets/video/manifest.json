@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Aurenza Video Shield",
+  "version": "1.1.0",
+  "browser_specific_settings": { "gecko": { "id": "video@aurenza.local" } },
+  "permissions": [
+    "webRequest", "webRequestBlocking", "nativeMessaging", "geckoViewAddons",
+    "https://youtube.com/*", "https://www.youtube.com/*", "https://m.youtube.com/*",
+    "https://www.youtube-nocookie.com/*", "https://youtubei.googleapis.com/*",
+    "https://*.doubleclick.net/*", "https://*.googlesyndication.com/*",
+    "https://www.googleadservices.com/*"
+  ],
+  "background": { "scripts": ["parser.js", "network.js"] },
+  "content_scripts": [{
+    "matches": ["https://youtube.com/*", "https://www.youtube.com/*", "https://m.youtube.com/*",
+                "https://www.youtube-nocookie.com/embed/*"],
+    "all_frames": true, "run_at": "document_start",
+    "css": ["cards.css"], "js": ["skip.js"]
+  }]
+}

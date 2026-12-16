@@ -2,7 +2,7 @@
 // Treat decoded response bytes as a binary string, never as executable JS.
 // Only edit spans of validated JSON. Keep every unrelated byte and all offsets.
 const MAX=3*1024*1024;
-const assignment=/<script\b[^>]{0,512}>\s{0,32}(?:(?:(?:var|let|const)\s{1,16}|window\.)?ytInitial(?:PlayerResponse|Data)|window\[(["'])ytInitial(?:PlayerResponse|Data)\1\])\s{0,16}=/i;
+const assignment=/<script\b[^>]{0,512}>\s{0,32}(?:(?:(?:var|let|const)\s{1,16}|window\.)?ytInitial(?:PlayerResponse|ReelWatchSequenceResponse|Data)|window\[(["'])ytInitial(?:PlayerResponse|ReelWatchSequenceResponse|Data)\1\])\s{0,16}=/i;
 const slots=new Map([["adPlacements","[]"],["adSlots","[]"],["playerAds","[]"],
   ["adBreakHeartbeatParams",'""'],["adBreakParams",'""']]);
 function endString(s,i){
@@ -25,7 +25,8 @@ function endValue(s,i){
   return -1;
 }
 function spaces(s,i){while(i<s.length&&/\s/.test(s[i]))i++;return i}
-const playerKeys=new Set(["playerResponse","playerResponses","response","reelWatchEndpoint","raw_player_response"]);
+const playerKeys=new Set(["playerResponse","playerResponses","response","reelWatchEndpoint","raw_player_response",
+  "reelWatchSequenceResponse","reelItemWatchResponse","entries","command","watchEndpoint","playerResponseWrapper"]);
 const feedKeys=new Set(["contents","items","results","entries","content","continuationItems","continuationContents",
   "response","twoColumnSearchResultsRenderer","twoColumnBrowseResultsRenderer","singleColumnBrowseResultsRenderer",
   "twoColumnWatchNextResults","secondaryResults","primaryContents","secondaryContents","tabs","tabRenderer",
@@ -33,27 +34,41 @@ const feedKeys=new Set(["contents","items","results","entries","content","contin
   "shelfRenderer","richShelfRenderer","horizontalListRenderer","verticalListRenderer","compactVideoRenderer",
   "onResponseReceivedCommands","onResponseReceivedActions","onResponseReceivedEndpoints",
   "appendContinuationItemsAction","reloadContinuationItemsCommand","sectionListContinuation","itemSectionContinuation",
-  "richGridContinuation","reelWatchSequenceResponse","reelWatchSequenceContinuation"]);
+  "richGridContinuation","reelWatchSequenceResponse","reelWatchSequenceContinuation","reelShelfRenderer",
+  "reelItemWatchResponse","singleColumnWatchNextResults","playlistPanelRenderer"]);
 const cardArrays=new Set(["contents","items","results","entries","continuationItems"]);
 const adTypes=["adSlotRenderer","displayAdRenderer","inFeedAdLayoutRenderer","promotedVideoRenderer",
   "promotedSparklesWebRenderer","promotedSparklesTextSearchRenderer","mastheadAdRenderer","promotedVideoPaidRenderer"];
-function adCard(entry){
+function adCard(entry,container){
   if(!entry||typeof entry!=="object"||Array.isArray(entry))return false;
+  if(entry.continuationItemRenderer||entry.continuationEndpoint||entry.command?.continuationCommand)return false;
+  if(container==="entries"){
+    const reel=entry.command?.reelWatchEndpoint||entry.reelWatchEndpoint;
+    if(reel){
+      // Never infer an ad merely from tracking parameters, titles or a sponsor label.
+      return reel.isAd===true&&!!(reel.adClientParams||reel.adSlotRenderer);
+    }
+    if(entry.command?.watchEndpoint||entry.videoId)return false;
+  }
   const card=entry.richItemRenderer?.content||entry.richSectionRenderer?.content||entry;
+  if(card?.reelItemRenderer||card?.shortsLockupViewModel)return false;
   if(!card||typeof card!=="object"||card.continuationItemRenderer||card.videoRenderer||card.lockupViewModel||
-      card.compactVideoRenderer||card.playlistRenderer||card.channelRenderer)return false;
+      card.compactVideoRenderer||card.videoWithContextRenderer||card.playlistRenderer||card.channelRenderer)return false;
   if(adTypes.some(k=>card[k]&&typeof card[k]==="object"&&!Array.isArray(card[k])))return true;
   const ads=card.searchPyvRenderer?.ads;
   return Array.isArray(ads)&&ads.length>0&&ads.every(x=>x?.adSlotRenderer||x?.promotedVideoRenderer);
 }
-const mayContainAds=/"(?:adPlacements|adSlots|playerAds|adBreakHeartbeatParams|adBreakParams|adSlotRenderer|displayAdRenderer|inFeedAdLayoutRenderer|promotedVideoRenderer|promotedSparklesWebRenderer|promotedSparklesTextSearchRenderer|mastheadAdRenderer|promotedVideoPaidRenderer)"\s*:/;
+const mayContainAds=/"(?:adPlacements|adSlots|playerAds|adBreakHeartbeatParams|adBreakParams|adClientParams|adSlotRenderer|displayAdRenderer|inFeedAdLayoutRenderer|promotedVideoRenderer|promotedSparklesWebRenderer|promotedSparklesTextSearchRenderer|mastheadAdRenderer|promotedVideoPaidRenderer)"\s*:/;
 // Produce spans against the original binary string. Never reserialize untrusted
 // JSON into a script tag (escaping, number precision and offsets must survive).
-function filterOne(raw,html,changed){
-  if(raw.length>MAX||!mayContainAds.test(raw))return raw;
+function filterOne(raw,html,changed,encoded){
+  if(raw.length>MAX)return raw;
+  if(!mayContainAds.test(raw)&&!(html&&raw.includes("\\x22")))return raw;
   const mark=html?assignment.exec(raw):/^(?:\)\]\}'[^\n]*\n)?\s*(?=[{[])/.exec(raw);
   if(!mark)return raw;
-  const from=spaces(raw,mark.index+mark[0].length),end=endValue(raw,from);
+  const from=spaces(raw,mark.index+mark[0].length);
+  if(html&&raw[from]==="'")return mobileAssignment(raw,from,changed);
+  const end=endValue(raw,from);
   if(end===-1||(!html&&raw.slice(end).trim()))return raw;
   if(html&&!/^\s*(?:;|<\/script\s*>)/i.test(raw.slice(end)))return raw;
   const root=JSON.parse(raw.slice(from,end));
@@ -75,7 +90,7 @@ function filterOne(raw,html,changed){
       }
       if(!Object.hasOwn(obj,name))throw Error();
       const value=obj[name],replacement=player&&slots.get(name);
-      const remove=list&&adCard(value);
+      const remove=list&&adCard(value,container);
       if(remove){
         if(first===-1){first=i;previous=comma}
         cards++;
@@ -104,6 +119,7 @@ function filterOne(raw,html,changed){
     return i+1;
   }
   if(visit(from,root,0,true,true,"")!==end||!edits.length)return raw;
+  if(encoded)return encoded(edits,{player:playerEdit,cards});
   let out="",pos=0;
   for(const [i,j,value] of edits){
     if(i<pos||j-i<value.length)return raw;
@@ -111,6 +127,41 @@ function filterOne(raw,html,changed){
   }
   changed?.({player:playerEdit,cards});
   return out+raw.slice(pos);
+}
+// m.youtube.com also delivers single-quoted, hex-escaped JSON. Never evaluate
+// script text. Only map validated edit boundaries back to the source bytes.
+function mobileAssignment(raw,from,changed){
+  const suffix=/'\s{0,32}(?:;|<\/script\s*>)/i.exec(raw.slice(from+1));
+  if(!suffix)return raw;
+  const body=raw.slice(from+1,from+1+suffix.index);
+  if(!body.startsWith("\\x7b")||!/(?:adSlot|adPlacement|adBreak|adClientParams|playerAds|displayAd|promoted|inFeedAd|mastheadAd)/.test(body))return raw;
+  const escape=/\\(?:x([\da-fA-F]{2})|([\\/'"])|(.?))|['\r\n]/g;
+  const text=body.replace(escape,(_,hex,simple)=>{
+    if(hex)return String.fromCharCode(parseInt(hex,16));
+    if(simple)return simple;
+    throw Error();
+  });
+  let result=raw;
+  filterOne(text,false,null,(edits,event)=>{
+    let src=0,decoded=0,last=0;
+    function offset(n){
+      while(decoded<n&&src<body.length){
+        src+=body[src]!=="\\"?1:body[src+1]==="x"?4:2;
+        decoded++;
+      }
+      if(decoded!==n||src>body.length)throw Error();
+      return from+1+src;
+    }
+    let out="";
+    for(const [i,j,value] of edits){
+      const a=offset(i),b=offset(j);
+      if(last>a||b-a<value.length)throw Error();
+      out+=raw.slice(last,a)+value.padEnd(b-a," ");last=b;
+    }
+    result=out+raw.slice(last);
+    changed?.(event);
+  });
+  return result;
 }
 export function filterPlayer(raw,html=false,changed){
   try{return filterOne(raw,html,changed)}catch{return raw}
